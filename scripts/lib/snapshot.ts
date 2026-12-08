@@ -274,11 +274,32 @@ export async function buildSnapshot(options: { write?: boolean } = {}): Promise<
     visibility: { default_statuses: [...defaultVisibleStatuses] },
   };
 
+  const snapshotId = sha256(stableStringify(hashInput));
+  const manifestPath = path.join(ROOT, 'data/snapshot/manifest.json');
+
+  // Keep a previous generated_at when the knowledge identity is unchanged.
+  // Deployment time must not create a new manifest on every local build.
+  let generatedAt = new Date().toISOString();
+  try {
+    const previous = JSON.parse(await fs.readFile(manifestPath, 'utf8')) as {
+      snapshot_id?: string;
+      generated_at?: string;
+    };
+    if (
+      previous.snapshot_id === snapshotId &&
+      typeof previous.generated_at === 'string'
+    ) {
+      generatedAt = previous.generated_at;
+    }
+  } catch {
+    // No previous manifest; use the current time.
+  }
+
   const snapshot: Snapshot = {
     schema: 'cflmy.wiki.snapshot',
     schema_version: 1,
-    snapshot_id: sha256(stableStringify(hashInput)),
-    generated_at: new Date().toISOString(),
+    snapshot_id: snapshotId,
+    generated_at: generatedAt,
     generator: 'scripts/build-snapshot.ts',
     projects,
     sources,
@@ -288,7 +309,6 @@ export async function buildSnapshot(options: { write?: boolean } = {}): Promise<
   };
 
   if (options.write !== false) {
-    const manifestPath = path.join(ROOT, 'data/snapshot/manifest.json');
     const rawIndexPath = path.join(ROOT, 'data/snapshot/raw-index.json');
     assertInside(ROOT, manifestPath);
     assertInside(ROOT, rawIndexPath);
