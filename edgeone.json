@@ -1,12 +1,8 @@
 {
   "installCommand": "npm install --global pnpm@12.26.0 && pnpm install --frozen-lockfile",
-  "buildCommand": "NODE_OPTIONS=--experimental-require-module pnpm build",
+  "buildCommand": "NODE_OPTIONS=--experimental-require-module pnpm build --webpack",
   "nodeVersion": "22.21.1",
   "rewrites": [
-    {
-      "source": "/docs.md",
-      "destination": "/llms.mdx/docs.md"
-    },
     {
       "source": "/docs/*.md",
       "destination": "/llms.mdx/docs/:splat.md"

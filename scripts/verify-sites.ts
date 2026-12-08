@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
+import { defaultVisibleStatuses, type DocStatus } from '../lib/schema';
 
 interface Doc {
   doc_id: string;
@@ -8,7 +9,7 @@ interface Doc {
   markdown_url: string;
   raw_url: string;
   canonical_url: string;
-  status: string;
+  status: DocStatus;
   source: { sha256: string; commit: string; repository: string };
 }
 
@@ -71,6 +72,12 @@ function canonicalOf(html: string): string | undefined {
   return match?.[1];
 }
 
+function hasLink(html: string, rel: string, url: string): boolean {
+  return Array.from(html.matchAll(/<link\b[^>]*>/gi)).some(
+    ([tag]) => tag.includes(`rel="${rel}"`) && tag.includes(`href="${url}"`),
+  );
+}
+
 function isPrimary(base: string): boolean {
   return new URL(base).hostname === 'wiki.cflmy.com';
 }
@@ -106,6 +113,17 @@ async function checkSite(base: string): Promise<SiteReport> {
   report.checks += 1;
   if (!home.response.ok) fail(`home HTTP ${home.response.status}`);
   if (!home.body.includes('CFLMY Wiki')) fail('home does not contain the site name');
+  if (!hasLink(home.body, 'describedby', `${expectedOrigin}/llms.txt`)) {
+    fail('home does not advertise the site LLMS index');
+  }
+
+  const markdownPaths = new Set(manifest.docs.map((doc) => doc.markdown_url));
+  const projectPaths = new Set(manifest.projects.map((project) => `/docs/${project.id}`));
+  for (const path of projectPaths) {
+    if (!home.body.includes(`href="${path}"`) || !manifest.docs.some((doc) => doc.url === path)) {
+      fail(`home links to a missing project landing page: ${path}`);
+    }
+  }
 
   let checkedCanonical = 0;
   for (const doc of manifest.docs) {
@@ -142,11 +160,27 @@ async function checkSite(base: string): Promise<SiteReport> {
           fail(`${doc.url} canonical ${canonical} != ${expectedCanonical}`);
         }
       }
+      if (!hasLink(htmlResult.body, 'alternate', `${expectedOrigin}${doc.markdown_url}`)) {
+        fail(`${doc.url} does not advertise its Markdown URL`);
+      }
+      if (projectPaths.has(doc.url)) {
+        for (const suffix of ['llms.txt', 'llms-full.txt']) {
+          if (!htmlResult.body.includes(`href="${doc.url}/${suffix}"`)) {
+            fail(`${doc.url} does not link to ${suffix}`);
+          }
+        }
+      }
     }
     if (mdResult.response.ok) {
       if (!mdResult.body.includes(doc.doc_id)) fail(`${doc.markdown_url} lacks doc_id`);
       if (!mdResult.body.includes(manifest.snapshot_id)) {
         fail(`${doc.markdown_url} lacks snapshot_id`);
+      }
+      if (
+        !allowPreview && defaultVisibleStatuses.includes(doc.status) &&
+        /\bnoindex\b/i.test(mdResult.response.headers.get('x-robots-tag') ?? '')
+      ) {
+        fail(`${doc.markdown_url} is noindex`);
       }
     }
     if (rawResponse.ok && sha256(raw) !== doc.source.sha256) {
@@ -155,21 +189,43 @@ async function checkSite(base: string): Promise<SiteReport> {
   }
   report.canonical = checkedCanonical === manifest.docs.length ? report.canonical : 'self';
 
-  for (const path of ['/llms.txt', '/llms-full.txt']) {
-    const result = await fetchText(absolute(base, path));
+  // Follow the same index links as a client, including nested sections.
+  const linkedPaths = new Set<string>(['/llms.txt']);
+  for (const path of linkedPaths) {
+    if (markdownPaths.has(path)) continue;
+    const result = await fetchText(absolute(base, path), {
+      headers: { Accept: 'text/markdown, text/plain;q=0.9' },
+    });
     report.checks += 1;
-    if (!result.response.ok) fail(`${path} HTTP ${result.response.status}`);
-    else if (!result.body.includes(manifest.snapshot_id)) fail(`${path} lacks snapshot_id`);
-    else if (!result.body.includes(expectedOrigin)) fail(`${path} does not use this site`);
+    if (!result.response.ok) {
+      fail(`${path} HTTP ${result.response.status}`);
+      continue;
+    }
+    const type = result.response.headers.get('content-type') ?? '';
+    if (!/^text\/(markdown|plain)\b/i.test(type)) fail(`${path} content-type ${type}`);
+    if (result.response.headers.get('x-wiki-snapshot-id') !== manifest.snapshot_id ||
+        !result.body.includes(manifest.snapshot_id)) fail(`${path} snapshot mismatch`);
+    if (!allowPreview && /\bnoindex\b/i.test(result.response.headers.get('x-robots-tag') ?? '')) {
+      fail(`${path} is noindex`);
+    }
+    if (path.endsWith('/llms-full.txt')) continue;
+    if (!result.body.startsWith('# ')) fail(`${path} does not begin with a title`);
+    for (const [, href] of result.body.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)) {
+      const url = new URL(href);
+      if (url.origin !== expectedOrigin) fail(`${path} links outside this site: ${href}`);
+      else if (markdownPaths.has(url.pathname) || /^\/(?:docs\/[^?#]+\/)?llms(?:-full)?\.txt$/.test(url.pathname)) {
+        linkedPaths.add(url.pathname);
+      } else fail(`${path} links to an unknown document: ${href}`);
+    }
   }
-  for (const project of manifest.projects) {
-    for (const suffix of ['llms.txt', 'llms-full.txt']) {
-      const path = `/docs/${project.id}/${suffix}`;
-      const result = await fetchText(absolute(base, path));
-      report.checks += 1;
-      if (!result.response.ok) fail(`${path} HTTP ${result.response.status}`);
-      else if (!result.body.includes(manifest.snapshot_id)) fail(`${path} lacks snapshot_id`);
-      else if (!result.body.includes(expectedOrigin)) fail(`${path} does not use this site`);
+  for (const path of ['/llms-full.txt', ...Array.from(projectPaths).flatMap((project) => [
+    `${project}/llms.txt`, `${project}/llms-full.txt`,
+  ])]) {
+    if (!linkedPaths.has(path)) fail(`${path} is missing from LLMS discovery`);
+  }
+  for (const doc of manifest.docs) {
+    if (defaultVisibleStatuses.includes(doc.status) && !linkedPaths.has(doc.markdown_url)) {
+      fail(`${doc.markdown_url} is missing from LLMS discovery`);
     }
   }
 
@@ -177,16 +233,19 @@ async function checkSite(base: string): Promise<SiteReport> {
   const robots = await fetchText(absolute(base, '/robots.txt'));
   report.checks += 2;
   if (!sitemap.response.ok) fail(`sitemap HTTP ${sitemap.response.status}`);
-  else if (!sitemap.body.includes(expectedOrigin)) fail('sitemap does not use this site');
+  else if (!allowPreview && !sitemap.body.includes(expectedOrigin)) fail('sitemap does not use this site');
   if (!robots.response.ok) fail(`robots HTTP ${robots.response.status}`);
-  else if (!robots.body.includes(expectedOrigin)) fail('robots does not use this site');
+  else if (!allowPreview && !robots.body.includes(expectedOrigin)) fail('robots does not use this site');
 
   if (!allowPreview) {
-    const previewLike = await fetchText(absolute(base, '/'), {
-      headers: { 'User-Agent': 'cflmy-wiki-verifier' },
-    });
-    if (/noindex/i.test(previewLike.body) && !isPrimary(expectedOrigin)) {
-      fail('site is noindex but preview mode was not allowed');
+    if (/^Disallow:\s*\/\s*$/im.test(robots.body)) fail('robots.txt blocks the public site');
+    if (/<meta\b[^>]*name="robots"[^>]*content="[^"]*\bnoindex\b/i.test(home.body)) {
+      fail('home is noindex but preview mode was not allowed');
+    }
+    for (const doc of manifest.docs) {
+      if (defaultVisibleStatuses.includes(doc.status) && !sitemap.body.includes(`<loc>${expectedOrigin}${doc.url}</loc>`)) {
+        fail(`${doc.url} is missing from sitemap`);
+      }
     }
   }
 

@@ -69,7 +69,7 @@ jobs:
       - name: Production build
         run: WIKI_ALLOW_INDEXING=true pnpm build
 
-      - name: Real MCP client smoke
+      - name: Public discovery and real MCP client smoke
         run: |
           WIKI_ALLOW_INDEXING=true pnpm start --port 3000 &
           SERVER_PID=$!
@@ -78,4 +78,5 @@ jobs:
             if curl -fsS -o /dev/null http://127.0.0.1:3000/; then break; fi
             sleep 1
           done
+          pnpm verify:sites http://127.0.0.1:3000 --site-origin=https://wiki.cflmy.com
           pnpm verify:mcp http://127.0.0.1:3000/api/mcp

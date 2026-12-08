@@ -7,18 +7,19 @@ const { rewrite: rewriteDocs } = rewritePath(
   `/llms.mdx${docsRoute}{/*path}.md`,
 );
 
-export default function proxy(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   // Files such as `/docs/page.md` are served by the Next.js rewrites.
   const result =
     isMarkdownPreferred(request) && !/\.(md|txt)$/.test(pathname) && rewriteDocs(pathname);
 
-  if (result) {
-    return NextResponse.rewrite(new URL(result, request.nextUrl), {
-      // The same URL has HTML and Markdown representations selected by Accept.
-      headers: { Vary: 'Accept' },
-    });
-  }
-
-  return NextResponse.next();
+  const response = result
+    ? NextResponse.rewrite(new URL(result, request.nextUrl))
+    : NextResponse.next();
+  response.headers.append('Vary', 'Accept');
+  return response;
 }
+
+export const config = {
+  matcher: ['/docs', '/docs/:path((?!.*\\.(?:md|txt)$).+)'],
+};

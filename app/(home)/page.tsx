@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { ArrowRight, BookOpen, Braces, FileJson, Search, ShieldCheck, Waypoints } from 'lucide-react';
 import { getProjects, getSnapshotId, getDocs } from '@/lib/snapshot';
-import { appDescription, appName } from '@/lib/shared';
+import { absoluteUrl, appDescription, appName } from '@/lib/shared';
 import { SiteSwitch } from '@/components/site-switch';
 
 export default function HomePage() {
@@ -13,6 +13,7 @@ export default function HomePage() {
 
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-12 px-6 py-14 md:py-20">
+      <link rel="describedby" href={absoluteUrl('/llms.txt')} />
       <section className="flex flex-col gap-5">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-fd-muted-foreground">
           CFLMY public knowledge infrastructure

@@ -1,8 +1,8 @@
 {
   "schema": "cflmy.wiki.snapshot",
   "schema_version": 1,
-  "snapshot_id": "5b44028fe9c594a82f67a78a2623c80054f3c94622560802e5a147be747f50cd",
-  "generated_at": "2026-12-08T11:27:51.235Z",
+  "snapshot_id": "141f3bc3f0d1c44be150466e5fc140b86ff944aabdefd68cf7f6592b9638a36c",
+  "generated_at": "2026-12-08T12:01:22.917Z",
   "generator": "scripts/build-snapshot.ts",
   "projects": [
     {
@@ -17,7 +17,7 @@
       "name": "Marqdo",
       "description": "以 Markdown 为源文档的编程语言与工具链：规范、架构、CLI 合同与发行政策。",
       "owner": "marqdo-cli",
-      "docs": 41
+      "docs": 42
     }
   ],
   "sources": [
@@ -39,6 +39,28 @@
     }
   ],
   "docs": [
+    {
+      "doc_id": "marqdo",
+      "project": "marqdo",
+      "title": "Marqdo",
+      "description": "Marqdo 项目的公开文档入口，涵盖架构、语言、工具链和发行。",
+      "status": "reference",
+      "owner": "wiki-maintainers",
+      "url": "/docs/marqdo",
+      "markdown_url": "/docs/marqdo.md",
+      "raw_url": "/raw/marqdo.mq.md",
+      "canonical_url": "https://wiki.cflmy.com/docs/marqdo",
+      "content_path": "content/local/marqdo/index.mq.md",
+      "raw_file": "data/raw/marqdo.mq.md",
+      "source": {
+        "repository": "cflmy/wiki",
+        "commit": "local",
+        "path": "content/local/marqdo/index.mq.md",
+        "sha256": "df76af594817d72af240a68df29cd9fd7ca9ed129089377f0bbfef4182a47564",
+        "url": null,
+        "extension": "mq.md"
+      }
+    },
     {
       "doc_id": "marqdo/cli/adr/0006-cli-contract",
       "project": "marqdo",

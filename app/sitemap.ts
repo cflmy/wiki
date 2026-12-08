@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { defaultVisibleStatuses } from '@/lib/schema';
 import { manifest } from '@/lib/snapshot';
 import { absoluteUrl, isIndexable } from '@/lib/shared';
 
@@ -22,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   seen.add(absoluteUrl('/docs'));
 
   for (const doc of manifest.docs) {
-    if (!['current', 'reference', 'experimental'].includes(doc.status)) continue;
+    if (!defaultVisibleStatuses.includes(doc.status)) continue;
     const url = absoluteUrl(doc.url);
     if (seen.has(url)) continue;
     seen.add(url);

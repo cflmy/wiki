@@ -16,7 +16,7 @@ import { getDocByDocId, getSnapshotId } from '@/lib/snapshot';
 import { source } from '@/lib/source';
 import { shortCommit } from '@/lib/provenance';
 import { SiteSwitch } from '@/components/site-switch';
-import { canonicalUrlFor } from '@/lib/shared';
+import { absoluteUrl, canonicalUrlFor, docsRoute } from '@/lib/shared';
 
 export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   const params = await props.params;
@@ -26,9 +26,12 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   const { body: MDX, toc } = await page.data.load();
   const doc = getDocByDocId(page.data.doc_id);
   const markdownUrl = `${page.url}.md`;
+  const projectUrl = `${docsRoute}/${page.data.project}`;
+  const llmsIndexUrl = page.url === docsRoute ? '/llms.txt' : `${projectUrl}/llms.txt`;
 
   return (
     <DocsPage toc={toc} full={page.data.full}>
+      <link rel="describedby" href={absoluteUrl(llmsIndexUrl)} />
       <div className="flex flex-wrap items-center gap-2">
         <StatusBadge status={page.data.status} />
         <SiteSwitch />
@@ -56,6 +59,12 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
           </a>
         ) : null}
       </div>
+      {page.url === projectUrl && (
+        <nav aria-label="机器可读文档" className="flex flex-wrap gap-x-4 text-sm underline underline-offset-4">
+          <a href={llmsIndexUrl}>项目 LLMS 索引</a>
+          <a href={`${projectUrl}/llms-full.txt`}>项目全文</a>
+        </nav>
+      )}
       <DocsBody>
         <MDX
           components={getMDXComponents({
@@ -98,7 +107,10 @@ export async function generateMetadata(props: PageProps<'/docs/[[...slug]]'>): P
   return {
     title: page.data.title,
     description: page.data.description,
-    alternates: { canonical: canonicalUrlFor(doc?.url ?? page.url) },
+    alternates: {
+      canonical: canonicalUrlFor(doc?.url ?? page.url),
+      types: { 'text/markdown': absoluteUrl(`${page.url}.md`) },
+    },
     openGraph: {
       type: 'article',
       title: page.data.title,

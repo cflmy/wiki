@@ -89,17 +89,17 @@ npx --yes vercel@68.7.0 deploy --prebuilt --prod
 `edgeone.json` 已声明：
 
 - `installCommand`：`npm install --global pnpm@12.26.0 && pnpm install --frozen-lockfile`
-- `buildCommand`：`NODE_OPTIONS=--experimental-require-module pnpm build`（兼容 Node 22.11 的 `require(ESM)`；Node 22.21.1 已原生支持）
+- `buildCommand` 使用 `NODE_OPTIONS=--experimental-require-module pnpm build --webpack`。在 EdgeOne Preview 验证生成的 Proxy 可正常加载。
 - `nodeVersion`：`22.21.1`
 - `pnpm-workspace.yaml` 的 `publicHoistPattern: ['*']` 与 `.npmrc` 的 `public-hoist-pattern[]=*`：满足 EdgeOne OpenNext 插件对根 `node_modules` 的要求。
 - 原始文件通过 `data/snapshot/raw-embedded.json` 进入函数 bundle；已移除 `outputFileTracingIncludes` 对 `data/` 静态文件的追踪，避免 OpenNext `onBuild` 对 traced 静态资源执行 unlink 时出现 ENOENT。
 - `.md`、`.txt` 的 EdgeOne rewrites（EdgeOne 不支持 Next.js 内置 rewrites）
-- 根 `/docs.md` 单独映射
+- 根 `/docs.md` 由共用静态路由提供，可直接匿名读取。
 
 ```bash
 export NEXT_PUBLIC_SITE_URL=https://wiki.cflmy.cn
 export NEXT_PUBLIC_SITE_KIND=domestic
-pnpm build
+pnpm build --webpack
 
 npm install --global edgeone@1.7.8
 edgeone makers deploy -n cflmy-wiki -t "$EDGEONE_TOKEN" -e production --site china
@@ -132,7 +132,7 @@ pnpm verify:sites https://wiki.cflmy.com https://wiki.cflmy.cn --expected-snapsh
 
 - 首页、全部文档 HTML、派生 Markdown、raw 字节与 SHA-256；
 - canonical（`.cn` 指向 `.com`）；
-- 根/项目 LLMS 与当前站点链接；
+- 根/项目 LLMS 的格式、索引策略、本站链接与实际文档响应；
 - sitemap/robots 使用本站 origin；
 - 真实 MCP 初始化、工具发现、目录、检索、读取、来源和未知 ID；
 - 两站 `snapshot_id` 是否一致。

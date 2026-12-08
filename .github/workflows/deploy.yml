@@ -119,7 +119,7 @@ jobs:
         run: |
           echo "snapshot=$(node -p "JSON.parse(require('fs').readFileSync('data/snapshot/manifest.json','utf8')).snapshot_id")" >> "$GITHUB_OUTPUT"
           echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-      - run: pnpm verify:snapshot && pnpm build
+      - run: pnpm verify:snapshot && pnpm build --webpack
       - name: Install EdgeOne CLI
         run: npm install --global edgeone@1.7.8
       - name: EdgeOne deploy (China site)
