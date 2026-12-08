@@ -48,6 +48,22 @@ pnpm build
 
 `snapshot_id` 不随站点域名、部署时间或平台区域变化。应用代码/锁变化时，即使知识内容相同，候选仍应重新构建并验证。
 
+## 2.1 GitHub Actions 环境与凭证
+
+`deploy.yml` 使用两个受保护 environment；不要把凭证放在仓库变量或公开日志：
+
+| 名称 | 类型 | 作用 |
+| --- | --- | --- |
+| `production-vercel` | environment | Vercel 晋升；仅此环境可读 `VERCEL_*` |
+| `production-edgeone` | environment | EdgeOne 晋升；仅此环境可读 `EDGEONE_*` |
+| `VERCEL_TOKEN` | secret | Vercel CLI/部署 |
+| `VERCEL_ORG_ID` | secret | Vercel 项目组织 |
+| `VERCEL_PROJECT_ID` | secret | Vercel 项目 |
+| `EDGEONE_TOKEN` | secret | EdgeOne CLI API Token |
+| `EDGEONE_PROJECT_NAME` | variable（可选，默认 `cflmy-wiki`） | EdgeOne 项目名 |
+
+两平台凭证分开、最小权限；生产 runtime 不读取任何一项。Preview 不使用生产写凭证。
+
 ## 3. 全球站：Vercel
 
 ```bash
