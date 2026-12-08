@@ -1,0 +1,155 @@
+name: deploy-dual-site
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Which independent production target to deploy.
+        type: choice
+        options: [both, vercel, edgeone]
+        default: both
+      expected_snapshot:
+        description: Optional snapshot_id that both readbacks must match.
+        type: string
+        required: false
+      vercel_readback_url:
+        description: URL used for the Vercel readback.
+        type: string
+        default: https://wiki.cflmy.com
+      edgeone_readback_url:
+        description: URL used for the EdgeOne readback.
+        type: string
+        default: https://wiki.cflmy.cn
+
+permissions:
+  contents: read
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  quality:
+    uses: ./.github/workflows/ci.yml
+
+  vercel:
+    needs: quality
+    if: ${{ inputs.target == 'both' || inputs.target == 'vercel' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: production-vercel
+    concurrency:
+      group: deploy-vercel
+      cancel-in-progress: false
+    env:
+      NEXT_PUBLIC_SITE_URL: https://wiki.cflmy.com
+      NEXT_PUBLIC_SITE_KIND: global
+      WIKI_ALLOW_INDEXING: "true"
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@41ff72655975bd51cab0327fa583b6e92b6d3061
+        with:
+          version: 12.26.0
+          run_install: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm sync --from-lock
+      - run: pnpm exec tsx scripts/build-snapshot.ts
+      - name: Freeze candidate identity
+        id: candidate
+        run: |
+          echo "snapshot=$(node -p "JSON.parse(require('fs').readFileSync('data/snapshot/manifest.json','utf8')).snapshot_id")" >> "$GITHUB_OUTPUT"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - run: pnpm verify:snapshot && pnpm build
+      - name: Vercel pull
+        run: npx --yes vercel@68.7.0 pull --yes --environment=production --token="$VERCEL_TOKEN"
+      - name: Vercel build
+        run: npx --yes vercel@68.7.0 build --prod --token="$VERCEL_TOKEN"
+      - name: Vercel deploy
+        id: deploy
+        run: |
+          url="$(npx --yes vercel@68.7.0 deploy --prebuilt --prod --yes --token="$VERCEL_TOKEN" | tail -n 1)"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "deployment_url=$url" >> "$GITHUB_STEP_SUMMARY"
+      - name: Vercel readback
+        run: |
+          pnpm verify:sites "${{ inputs.vercel_readback_url }}" \
+            --expected-snapshot="${{ inputs.expected_snapshot || steps.candidate.outputs.snapshot }}" \
+            --site-origin=https://wiki.cflmy.com
+
+  edgeone:
+    needs: quality
+    if: ${{ inputs.target == 'both' || inputs.target == 'edgeone' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: production-edgeone
+    concurrency:
+      group: deploy-edgeone
+      cancel-in-progress: false
+    env:
+      NEXT_PUBLIC_SITE_URL: https://wiki.cflmy.cn
+      NEXT_PUBLIC_SITE_KIND: domestic
+      WIKI_ALLOW_INDEXING: "true"
+      EDGEONE_TOKEN: ${{ secrets.EDGEONE_TOKEN }}
+      EDGEONE_PROJECT_NAME: ${{ vars.EDGEONE_PROJECT_NAME || 'cflmy-wiki' }}
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@41ff72655975bd51cab0327fa583b6e92b6d3061
+        with:
+          version: 12.26.0
+          run_install: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm sync --from-lock
+      - run: pnpm exec tsx scripts/build-snapshot.ts
+      - name: Freeze candidate identity
+        id: candidate
+        run: |
+          echo "snapshot=$(node -p "JSON.parse(require('fs').readFileSync('data/snapshot/manifest.json','utf8')).snapshot_id")" >> "$GITHUB_OUTPUT"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - run: pnpm verify:snapshot && pnpm build
+      - name: Install EdgeOne CLI
+        run: npm install --global edgeone@1.7.8
+      - name: EdgeOne deploy (China site)
+        run: |
+          edgeone makers deploy \
+            -n "$EDGEONE_PROJECT_NAME" \
+            -t "$EDGEONE_TOKEN" \
+            -e production \
+            --site china
+      - name: EdgeOne readback
+        run: |
+          pnpm verify:sites "${{ inputs.edgeone_readback_url }}" \
+            --expected-snapshot="${{ inputs.expected_snapshot || steps.candidate.outputs.snapshot }}" \
+            --site-origin=https://wiki.cflmy.cn
+
+  report:
+    needs: [quality, vercel, edgeone]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Summarize independent results
+        run: |
+          {
+            echo "## Dual-site deployment evidence"
+            echo ""
+            echo "| target | result |"
+            echo "| --- | --- |"
+            echo "| shared quality | ${{ needs.quality.result }} |"
+            echo "| vercel (.com) | ${{ needs.vercel.result }} |"
+            echo "| edgeone (.cn) | ${{ needs.edgeone.result }} |"
+            echo ""
+            echo "Readback is the authority; a platform deployment success alone is not completion."
+          } >> "$GITHUB_STEP_SUMMARY"

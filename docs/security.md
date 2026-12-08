@@ -8,7 +8,7 @@
 - 无任意网络抓取、文件上传、程序执行、数据库或 Redis。
 - MCP 只读、无状态，不执行文档内容，不把文档拼入系统 prompt。
 
-构建期与运行期分离：`GITHUB_TOKEN` 仅用于同步/CI；`VERCEL_TOKEN` 仅存在于受保护的部署环境。不要把任何凭证写入 `NEXT_PUBLIC_*`。
+构建期与运行期分离：`GITHUB_TOKEN` 仅用于同步/CI；`VERCEL_TOKEN` 仅存在于 `production-vercel` 环境；`EDGEONE_TOKEN` 仅存在于 `production-edgeone` 环境。两平台凭证分开、最小权限，一个失陷不能直接取得另一平台发布权。不要把任何凭证写入 `NEXT_PUBLIC_*`。
 
 ## 外部内容处理
 
@@ -41,7 +41,7 @@
 - POST/PUT/PATCH 实际流式读取并限制 64 KiB，不只信 `Content-Length`。
 - 响应带 `Cache-Control: no-store`、`nosniff`、`noindex`。
 - 恶意 Origin 返回 403；超限返回 413；`WIKI_MCP_ENABLED=false` 返回 503，静态站点继续服务。
-- 限流由 Vercel WAF 执行；应用不实现进程内全局限流。
+- 限流由 Vercel WAF 与 EdgeOne 原生防护分别执行；应用不实现进程内全局限流。
 
 ## 响应头
 
@@ -66,6 +66,10 @@ CSP 的 inline 许可不是通用放宽；若未来引入第三方服务，必�
 - [ ] 第三方 Actions 固定 commit
 - [ ] 生产构建不执行不可信 PR 脚本
 - [ ] 日志不持久化原始 query、IP、工具参数或正文
+
+- [ ] 两平台分别配置限流/防护，并验证匿名 MCP 不被 CAPTCHA 阻断
+- [ ] 两平台 Preview 与生产保护策略分离
+- [ ] `.cn` 备案/区域条件真实满足
 
 未配置项在 `docs/acceptance-status.md` 中保持 `BLOCKED`。
 

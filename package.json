@@ -18,7 +18,8 @@
     "sync": "tsx scripts/sync-sources.ts",
     "verify:snapshot": "tsx scripts/verify-snapshot.ts",
     "verify:mcp": "tsx scripts/verify-mcp.ts",
-    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm verify:snapshot"
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm verify:snapshot",
+    "verify:sites": "tsx scripts/verify-sites.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.4.0",

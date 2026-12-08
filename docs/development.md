@@ -6,6 +6,18 @@
 - pnpm `12.26.0`（`corepack enable` 后由 `packageManager` 固定）
 - 单一 `pnpm-lock.yaml`
 
+## 站点环境
+
+| 变量 | 生产值 | 说明 |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | `.com` 或 `.cn` origin | 本站链接、sitemap、robots、LLMS |
+| `NEXT_PUBLIC_SITE_KIND` | `global` / `domestic` / `preview` | 站点身份与切换目标 |
+| `WIKI_ALLOW_INDEXING` | `true` | 仅生产/受控本地构建 |
+| `MCP_ALLOWED_ORIGINS` | 逗号分隔 | 额外浏览器 Origin |
+| `NEXT_PUBLIC_CANONICAL_SELF` | `true` | 主域尚无等价页面时让本站自指 canonical；对齐后恢复 |
+
+本地默认 `.com`。不要信任请求 Host 生成 canonical；canonical 固定为 `.com` 规范引用，本站链接使用构建时 origin。
+
 ## 首次启动
 
 ```bash
@@ -75,8 +87,8 @@ pnpm dev
 ## 测试
 
 ```bash
-pnpm test          # sanitizer、snapshot、错误模型
-pnpm verify:snapshot
+pnpm test          # sanitizer、snapshot、site、错误模型
+pnpm verify:snapshot  # 确定性 + 域名无关 snapshot_id
 ```
 
 真实远程 MCP：
@@ -88,6 +100,21 @@ pnpm verify:mcp http://127.0.0.1:3000/api/mcp
 
 `verify-mcp.ts` 使用官方 `@modelcontextprotocol/client`，覆盖初始化、工具发现、目录、检索、读取、来源、未知文档与恶意 Origin。
 
+双站完整回读：
+
+```bash
+pnpm verify:sites https://wiki.cflmy.com https://wiki.cflmy.cn --expected-snapshot=<id>
+pnpm verify:sites http://127.0.0.1:3212 --site-origin=https://wiki.cflmy.cn
+```
+
+国内站构建：
+
+```bash
+NEXT_PUBLIC_SITE_URL=https://wiki.cflmy.cn NEXT_PUBLIC_SITE_KIND=domestic pnpm build
+```
+
+EdgeOne 的 `.md`/`.txt` 路径由 `edgeone.json` 重写；Vercel 使用 `next.config.mjs` rewrites。两平台共享同一 `lib/source.ts`、`lib/search.ts`、`lib/mcp.ts`。
+
 ## 质量门禁
 
 ```bash
@@ -98,7 +125,7 @@ pnpm verify:snapshot
 pnpm build
 ```
 
-CI 还执行 `pnpm sync --from-lock` 并检查生成目录没有差异，确保提交的外部投影可复现。
+CI 还执行 `pnpm sync --from-lock` 并检查生成目录没有差异，确保提交的外部投影可复现。双平台独立部署由 `.github/workflows/deploy.yml` 的 `vercel` / `edgeone` job 分别执行；单站失败不取消另一站。
 
 ## 常见问题
 

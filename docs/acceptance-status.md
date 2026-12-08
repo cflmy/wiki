@@ -1,10 +1,10 @@
 # 验收状态（初始化轮次）
 
 日期：2026-12-08  
-范围：`cflmy/wiki` 初始化、M0 技术验证、M1 Marqdo 纵向投影、M2/M3 本地 P0 实现。  
+范围：`cflmy/wiki` 初始化、M0 技术验证、M1 Marqdo 纵向投影、M2/M3 本地 P0 实现，以及 Issue #2 的双站架构/本地双构建。  
 状态含义：`PASS` 有真实命令/输出；`UNVERIFIED` 未运行或证据不足；`BLOCKED` 缺少权限/账户/外部条件；`FAIL` 已失败。
 
-> 本表不是上线声明。Vercel Preview/Production、域名、HTTPS、WAF 与真实公网客户端验收尚未执行。
+> 本表不是上线声明。两平台 Preview/Production、域名、HTTPS、WAF 与真实双站公网客户端验收尚未执行。
 
 ## 已执行证据
 
@@ -15,7 +15,7 @@
 | `pnpm typecheck` | PASS（`next typegen && tsc --noEmit`） |
 | `pnpm test` | PASS（7 tests：sanitizer/snapshot/errors） |
 | `pnpm verify:snapshot` | PASS（确定性、原始字节 SHA-256、manifest 一致） |
-| `pnpm build` | PASS（38 docs，103 pages，含 project LLMS） |
+| `pnpm build` | PASS（39 docs，完整路由构建，含 project LLMS） |
 | `pnpm start` + HTTP 回读 | PASS（本地生产构建） |
 | `pnpm verify:mcp http://127.0.0.1:3210/api/mcp` | PASS（官方 SDK 客户端；4 tools；快照/来源一致） |
 
@@ -40,7 +40,7 @@
 | A15 | Markdown | PASS | `/docs/marqdo/cli/readme.md` 返回 `text/markdown; charset=utf-8`，非 HTML shell |
 | A16 | 原始文件 | PASS | `/raw/marqdo/cli/readme.md` 返回原始 33,039 bytes；route 校验 SHA-256 |
 | A17 | LLMS | PASS | `/llms.txt`、`/docs/marqdo/llms.txt`、`/docs/marqdo/llms-full.txt` 本地可读；绝对 URL |
-| A18 | 聚合完整性 | PASS | `llms-full.txt` 约 753 KiB，低于 8 MiB；超限路径返回 413 与分片建议 |
+| A18 | 聚合完整性 | PASS | `llms-full.txt` 约 757 KiB，低于 8 MiB；超限路径返回 413 与分片建议 |
 | A19 | SEO | PASS | canonical、robots、sitemap 在 `WIKI_ALLOW_INDEXING=true` 本地构建中正确 |
 | A20 | Preview | BLOCKED | 未创建 Vercel 项目/Preview；无账户授权 |
 | A21 | 中文搜索 | PASS | MCP `search("CLI 合同")` 与网页索引命中中文章节 |
@@ -58,7 +58,7 @@
 | A33 | SSRF/文件访问 | PASS | 无外部抓取；raw 仅 manifest 映射 + `data/raw` 边界 |
 | A34 | Origin/HTTP | PASS | `verify:mcp` 发送 `Origin: https://evil.example` 得到 403；匿名合法请求通过 |
 | A35 | 请求/结果预算 | PASS（代码） | 64 KiB 流式 body、256 字符 query、20 搜索/100 目录/64 KiB 结果；未做全部压力用例 |
-| A36 | 限流 | BLOCKED | 未配置 Vercel WAF；应用不自称全局限流 |
+| A36 | 限流 | BLOCKED | 未配置 Vercel/EdgeOne 原生 WAF；应用不自称全局限流 |
 | A37 | 秘密隔离 | PASS（检查） | 运行时无 GitHub/模型密钥；`GITHUB_TOKEN` 仅同步/CI |
 | A38 | CI 权限 | UNVERIFIED | `.github/workflows/ci.yml` 已写，未在远程 GitHub 运行 |
 | A39 | 公网 HTTPS | BLOCKED | 无 Vercel/DNS 权限；本地仅 HTTP |
@@ -85,5 +85,72 @@
 仍未完成（不得标为 PASS）：
 
 - Vercel 项目绑定、Preview/Production、域名、HTTPS、Preview 保护与生产匿名回读（BLOCKED）。
-- Vercel WAF 限流与成本观测（BLOCKED/UNVERIFIED）。
+- 两平台原生 WAF 限流与成本观测（BLOCKED/UNVERIFIED）。
 - 第二项目接入、故障注入、回滚演练、a11y、20 条搜索基线、地区可达性（UNVERIFIED）。
+
+## 双站补充验收 D01–D42（Issue #2）
+
+日期：2026-12-08  
+说明：D 项要求真实两站生产证据；本地双构建只作为开发证据，不替代生产验收。
+
+| ID | 场景 | 状态 | 证据 / 下一步 |
+| --- | --- | --- | --- |
+| D01 | 唯一应用 | PASS | 同一 `app/`、`lib/source.ts`、`lib/search.ts`、`lib/mcp.ts`；无平台业务复制 |
+| D02 | 官方设施复用 | UNVERIFIED | Vercel 路径已验证；EdgeOne Next.js/Route Handler/MCP 运行时未在真实项目验证，见 ADR-0002 |
+| D03 | 同源候选 | UNVERIFIED | 两站未部署；本地 `.com`/`.cn` 构建得到同一 snapshot，但尚未形成真实双站部署证据 |
+| D04 | 快照可重复 | PASS | `pnpm verify:snapshot` 显式用 `.cn` origin 重新生成，`snapshot_id` 不变；12 项测试通过 |
+| D05 | 代码独立更新 | UNVERIFIED | 无真实平台部署；构建脚本与知识快照已分离 |
+| D06 | 来源独立 | PASS | 运行时只读本地生成文件，不调用 GitHub；本地回读通过 |
+| D07 | Vercel 直连 | BLOCKED | 无 Vercel 项目/DNS 权限，未验证无第三方反代 |
+| D08 | EdgeOne 直连 | BLOCKED | 无 EdgeOne 项目/DNS 权限；`edgeone.json` 已写但未部署 |
+| D09 | 大陆加速 | BLOCKED | 无备案/区域/大陆网络实测 |
+| D10 | 双站 HTML | UNVERIFIED | `.com` 与 `.cn` 本地生产构建 200；真实生产未验证 |
+| D11 | Markdown | UNVERIFIED | 两站本地 `.md` 返回文本且含 doc_id/snapshot；真实生产未验证 |
+| D12 | 原始制品 | UNVERIFIED | 两站本地 raw 逐字节 SHA-256 通过；真实生产未验证 |
+| D13 | LLMS | UNVERIFIED | 两站本地根/项目 LLMS 通过；真实生产未验证 |
+| D14 | 站内链接 | PASS（代码） | `lib/site.ts` 当前站 origin、`renderUrl` 当前站；真实双站抓取未执行 |
+| D15 | 域名切换 | PASS（代码） | `SiteSwitch` 保留路径/query/hash，不按 IP/UA 跳转；真实两站未验证 |
+| D16 | SEO | UNVERIFIED | 本地 canonical `.cn`→`.com`、sitemap 本站；真实 Search Console 未验证 |
+| D17 | MCP initialize | UNVERIFIED | 两站本地官方 SDK 通过；真实域名未验证 |
+| D18 | 工具发现 | PASS（代码） | 共享 4 工具与 annotations；两站本地通过 |
+| D19 | 中英文检索 | UNVERIFIED | 本地 spot check；20 条双站基线未执行 |
+| D20 | MCP 读取/来源 | UNVERIFIED | 两站本地通过；真实双站未验证 |
+| D21 | MCP 未知 ID | PASS（代码） | 两站本地返回 `wiki.document_not_found`；真实双站未验证 |
+| D22 | MCP HTTP 语义 | UNVERIFIED | 本地通过 405/initialize/SSE；EdgeOne 真实媒体类型未验证 |
+| D23 | MCP 不缓存 | UNVERIFIED | 应用 `no-store`；EdgeOne/Vercel CDN 实际规则未验证 |
+| D24 | 路由映射 | UNVERIFIED | `edgeone.json` 重写已写；未在 EdgeOne 实测 `.md`/raw/MCP/404 |
+| D25 | 匿名与 Origin | UNVERIFIED | 本地恶意 Origin 403；真实两站未验证 |
+| D26 | 恶意输入 | UNVERIFIED | 本地 64 KiB/查询/路径防护；两站压力负例未执行 |
+| D27 | 供应链安全 | PASS | AST sanitizer 测试；外部 MDX 不执行 |
+| D28 | 凭证隔离 | UNVERIFIED | workflow 环境分离已写；未在真实 environment 运行 |
+| D29 | 限流与费用 | BLOCKED | 两平台 WAF/套餐未配置 |
+| D30 | 共享门禁 | UNVERIFIED | `deploy.yml` 已写为 `needs: quality`；未在 GitHub 运行 |
+| D31 | 独立发布 | UNVERIFIED | job 独立且无 fail-fast；未制造单站失败演练 |
+| D32 | 同候选重试 | UNVERIFIED | 未执行 |
+| D33 | 并发与迟到 | UNVERIFIED | 未执行 |
+| D34 | 跨站落后 | UNVERIFIED | `verify-sites` 可比较 snapshot；无真实 A/B 部署 |
+| D35 | 单站回读失败 | UNVERIFIED | 未执行 |
+| D36 | 双站回退 | UNVERIFIED | 无生产 deployment |
+| D37 | MCP 停用恢复 | PASS（代码） | `WIKI_MCP_ENABLED=false` → 503；未部署演练 |
+| D38 | 无跨站运行依赖 | PASS（代码） | 两站不 fetch 对站；真实断站演练未执行 |
+| D39 | 快照缓存切换 | UNVERIFIED | 无真实缓存/CDN 配置 |
+| D40 | 区域与性能 | UNVERIFIED | 无真实大陆/境外网络与平台延迟数据 |
+| D41 | 证据真实性 | UNVERIFIED | 无平台部署 ID/生产快照证据 |
+| D42 | 维护接手 | PASS（文档） | README/AGENTS/ADR/deployment/security 已更新；未外部智能体复现 |
+
+### 本地双站构建证据
+
+- 全球站构建：`NEXT_PUBLIC_SITE_URL=https://wiki.cflmy.com NEXT_PUBLIC_SITE_KIND=global`
+- 国内站构建：`NEXT_PUBLIC_SITE_URL=https://wiki.cflmy.cn NEXT_PUBLIC_SITE_KIND=domestic`
+- 两个本地生产构建均通过 `pnpm verify:sites` 的 136 项检查：
+  - 全部文档 HTML、Markdown、raw；
+  - canonical（`.cn` 指向 `.com`）；
+  - 根/项目 LLMS 与本站链接；
+  - sitemap/robots 本站 origin；
+  - MCP 初始化、4 工具、检索、读取、来源、未知 ID。
+- 两站本地快照相同：`a8a43034f8c5c6a1dcec2e88726b5ccb0068799daecc33106d9afa1d0a9d27fc`。
+- 这仍不是 D07/D08/D09/D17 等真实生产验收。
+
+## 结论
+
+代码、配置与本地双站验证已完成到可在两个平台独立部署的程度。真实 Vercel/EdgeOne 项目、DNS、`.cn` 备案/区域、HTTPS、WAF、双站生产回读、单站失败与回退仍 **BLOCKED/UNVERIFIED**。在这些外部条件完成前，不应把 Issue #2 标为全部完成或关闭工单。

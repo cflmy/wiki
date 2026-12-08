@@ -15,6 +15,8 @@ import { StatusBadge } from '@/components/status-badge';
 import { getDocByDocId, getSnapshotId } from '@/lib/snapshot';
 import { source } from '@/lib/source';
 import { shortCommit } from '@/lib/provenance';
+import { SiteSwitch } from '@/components/site-switch';
+import { canonicalUrlFor } from '@/lib/shared';
 
 export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   const params = await props.params;
@@ -29,6 +31,7 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
     <DocsPage toc={toc} full={page.data.full}>
       <div className="flex flex-wrap items-center gap-2">
         <StatusBadge status={page.data.status} />
+        <SiteSwitch />
         <span className="text-xs text-fd-muted-foreground">
           {page.data.project} · {page.data.owner}
         </span>
@@ -95,12 +98,12 @@ export async function generateMetadata(props: PageProps<'/docs/[[...slug]]'>): P
   return {
     title: page.data.title,
     description: page.data.description,
-    alternates: { canonical: doc?.url ?? page.url },
+    alternates: { canonical: canonicalUrlFor(doc?.url ?? page.url) },
     openGraph: {
       type: 'article',
       title: page.data.title,
       description: page.data.description,
-      url: doc?.url ?? page.url,
+      url: canonicalUrlFor(doc?.url ?? page.url),
     },
     other: {
       'wiki:doc_id': page.data.doc_id,

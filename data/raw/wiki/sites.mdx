@@ -1,0 +1,36 @@
+---
+title: 双站与域名
+description: 全球站与国内站的独立部署、统一快照、canonical 与站点切换。
+doc_id: wiki/sites
+project: wiki
+status: current
+owner: wiki-maintainers
+---
+
+CFLMY Wiki 由同一个应用核心部署为两个**独立、完整**的公开站点：
+
+| 站点 | 域名 | 平台 | 原生 CDN |
+| --- | --- | --- | --- |
+| 全球站 | `https://wiki.cflmy.com` | Vercel | Vercel |
+| 国内站 | `https://wiki.cflmy.cn` | EdgeOne Makers | EdgeOne |
+
+两站都提供 HTML、搜索、Markdown、原始文件、LLMS、来源清单和只读远程 MCP。`.cn` 不是 `.com` 的反向代理或网页降级镜像，两站不互相回源，也不在运行时依赖对方。
+
+## 同一份知识
+
+两站使用同一固定 Wiki commit、同一 lockfile、同一组来源 commit 和同一 `snapshot_id`。发布时允许一站短暂落后于另一站，但不得各自同步上游，也不得把不同快照的片段拼成一份规范。
+
+`snapshot_id` 与站点域名无关；`canonical_url` 固定使用 `.com` 规范引用。`.com` 页面自指，`.cn` 等价页面 canonical 指向 `.com`。
+
+## 独立发布
+
+- 两站分别构建、Preview、生产回读、重试和回退。
+- 单站失败不阻塞另一站合格候选，也不自动回滚另一站。
+- 共享 GitHub Actions 质量门禁；生产构建不得重新解析变动的 `main` 或 `latest`。
+- 每站使用平台原生 WAF/限流；不以进程内计数器冒充全局限流。
+
+## 站点切换
+
+页面上的“全球站 / 国内站”是显式链接，保留当前路径；不按 IP、语言或 User-Agent 强制跨域跳转。通常只选择其中一个站点接入 MCP，避免两个重复工具集增加模型混淆。
+
+> 两个生产域名、DNS、HTTPS、备案/区域与 WAF 需要账户所有者实际配置与验收；未执行前，相关验收保持 BLOCKED。

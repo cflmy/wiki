@@ -4,6 +4,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import picomatch from 'picomatch';
 import { sanitizeExternalMarkdown, buildFrontmatter } from './markdown';
+import { PRIMARY_SITE_URL } from '../../lib/site';
 
 export const ROOT = process.cwd();
 export const IMPORTED_DIR = path.join(ROOT, 'content/imported');
@@ -408,7 +409,7 @@ export async function syncSources(options: { fromLock?: boolean }): Promise<Impo
       project: doc.source.project,
       status: doc.status,
       owner: doc.source.owner,
-      canonical_url: `${(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://wiki.cflmy.com').replace(/\/+$/, '')}/docs/${doc.docId}`,
+      canonical_url: `${PRIMARY_SITE_URL}/docs/${doc.docId}`,
     });
     await fs.mkdir(path.dirname(contentPath), { recursive: true });
     await fs.writeFile(contentPath, `${frontmatter}${doc.markdown}`);
@@ -425,7 +426,7 @@ export async function syncSources(options: { fromLock?: boolean }): Promise<Impo
       url: `/docs/${doc.docId}`,
       markdown_url: `/docs/${doc.docId}.md`,
       raw_url: `/raw/${doc.docId}.${extension}`,
-      canonical_url: `${(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://wiki.cflmy.com').replace(/\/+$/, '')}/docs/${doc.docId}`,
+      canonical_url: `${PRIMARY_SITE_URL}/docs/${doc.docId}`,
       content_path: path.relative(ROOT, contentPath).split(path.sep).join('/'),
       raw_file: path.relative(ROOT, rawFile).split(path.sep).join('/'),
       source: {

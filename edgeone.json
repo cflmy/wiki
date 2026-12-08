@@ -1,0 +1,19 @@
+{
+  "installCommand": "npm install --global pnpm@12.26.0 && pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm build",
+  "nodeVersion": "22.11.0",
+  "rewrites": [
+    {
+      "source": "/docs.md",
+      "destination": "/llms.mdx/docs.md"
+    },
+    {
+      "source": "/docs/*.md",
+      "destination": "/llms.mdx/docs/:splat.md"
+    },
+    {
+      "source": "/docs/*.txt",
+      "destination": "/llms.mdx/docs/:splat.txt"
+    }
+  ]
+}

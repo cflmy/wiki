@@ -34,7 +34,8 @@ Wiki 自有的 UI/MDX 位于受信任的 `content/local`，经代码审核；同
 - 有 `Origin` 时只允许明确配置的来源；不要求非浏览器客户端伪造 Origin，不使用 `Access-Control-Allow-Origin: *`。
 - 请求体、查询长度、结果大小、列表和搜索条数均有界。
 - 不持久化原始 query、IP、工具参数或正文；日志只保留必要的 request ID、snapshot ID、工具、耗时与状态。
-- 限流由 Vercel Firewall/WAF 执行；不在 serverless 进程内假装全局限流。
+- 两站分别使用 Vercel/EdgeOne 原生 WAF 与限流；不在 serverless 进程内假装全局限流。
+- Vercel 与 EdgeOne 发布凭证分开存放、最小权限；一个平台失陷不能直接取得另一平台发布权。
 
 ## 提示注入
 

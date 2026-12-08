@@ -1,6 +1,8 @@
 # ADR-0001: Initial Stack and Trust Boundaries
 
-- Status: Accepted for the initial implementation
+- Status: Accepted for the initial implementation; deployment topology superseded by [ADR-0002](0002-dual-site-deployment.md)
+
+> The single-Vercel/single-domain portion of this ADR is superseded by ADR-0002. The application, snapshot, security and MCP decisions remain in force.
 - Date: 2026-12-08
 - Deciders: Wiki maintainers
 - Related: cflmy/wiki#1 (Epic), M0/M1/M3
@@ -20,7 +22,7 @@ The initial release therefore needs one Next.js application, one Fumadocs source
 5. **Sanitized Markdown, not executable MDX.** Fumadocs consumes MDX, so external Markdown is parsed with `remark-parse`/`remark-gfm` and serialized after AST-level removal or escaping of MDX ESM, JSX, expressions, raw HTML, remote images, and dangerous protocols. Code fences are preserved verbatim. The generated page is a trusted representation, not a renamed copy of arbitrary `.md`/`.mdx`.
 6. **Search.** The web route and MCP use one `createFromSource(source)` instance. Project and status are encoded as search tags; the custom `buildIndex` only adds tags and reuses Fumadocs structured data.
 7. **MCP.** `mcp-handler` supplies the standard stateless Streamable HTTP transport; the official SDK supplies negotiation and error envelopes. We evaluated `registerSearchTool` and `registerSourceTools`, but did not use them directly because the required contract needs project/status filters, stable `doc_id` input, bounded results, `get_source`, and explicit completeness flags, which those tools do not expose. The implementation is a thin tool layer over the same Fumadocs source, LLMS renderer, and search server; it does not duplicate the index, protocol, or transport. This exception and its upgrade condition are recorded here.
-8. **Deployment.** One Vercel Next.js project, no global `output: 'export'`, no database, no Redis, no separate MCP repository. Preview is `noindex`; production uses the public domain. Vercel WAF is the rate-limiting layer; the application does not pretend a process-local counter is global.
+8. **Deployment (initial topology, superseded by ADR-0002).** The first implementation used one Vercel Next.js project and one public domain. ADR-0002 replaces this with two independent Vercel/EdgeOne deployments sharing one snapshot; the remaining constraints (no global `output: 'export'`, no database, no Redis, no separate MCP repository, preview `noindex`, native-platform WAF) remain in force.
 9. **Raw files.** Original bytes are stored under `data/raw` and served only through a manifest mapping with a SHA-256 check and `text/plain; charset=utf-8`, `nosniff`, and `noindex`.
 
 ## Consequences

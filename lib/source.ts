@@ -3,7 +3,7 @@ import { metaSchema } from 'fumadocs-core/source/schema';
 import { defineDocs } from 'fumadocs-mdx/macro';
 import { defaultVisibleStatuses, wikiPageSchema } from '@/lib/schema';
 import { getSnapshotId } from '@/lib/snapshot';
-import { absoluteUrl, docsRoute, siteUrl } from '@/lib/shared';
+import { absoluteUrl, canonicalUrlFor, docsRoute, siteUrl } from '@/lib/shared';
 
 const local = defineDocs({
   dir: 'content/local',
@@ -31,8 +31,8 @@ export const source = loader(
 
 export const docsLlms = llms(source, {
   renderPage: async (page) => {
-    const url = `${siteUrl}${page.url}`;
-    const sourceLine = `\n\n> doc_id: \`${page.data.doc_id}\` · project: \`${page.data.project}\` · status: \`${page.data.status}\` · owner: \`${page.data.owner}\`\n> canonical: ${url}\n> snapshot: \`${getSnapshotId()}\`\n\n`;
+    const url = canonicalUrlFor(page.url);
+    const sourceLine = `\n\n> doc_id: \`${page.data.doc_id}\` · project: \`${page.data.project}\` · status: \`${page.data.status}\` · owner: \`${page.data.owner}\`\n> canonical: ${url}\n> snapshot: \`${getSnapshotId()}\`\n> site: ${siteUrl}\n\n`;
 
     return `# ${page.data.title}\n${sourceLine}${await page.data.getText('processed')}`;
   },

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight, BookOpen, Braces, FileJson, Search, ShieldCheck, Waypoints } from 'lucide-react';
 import { getProjects, getSnapshotId, getDocs } from '@/lib/snapshot';
 import { appDescription, appName } from '@/lib/shared';
+import { SiteSwitch } from '@/components/site-switch';
 
 export default function HomePage() {
   const projects = getProjects();
@@ -37,6 +38,7 @@ export default function HomePage() {
             <Braces className="size-4" />
             接入 MCP
           </Link>
+          <SiteSwitch />
           <Link
             href="/llms.txt"
             className="inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium transition-colors hover:bg-fd-accent"

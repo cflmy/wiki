@@ -48,9 +48,23 @@ pnpm start
 pnpm verify:mcp http://127.0.0.1:3000/api/mcp
 ```
 
+双站构建与回读：
+
+```bash
+# 全球站
+NEXT_PUBLIC_SITE_URL=https://wiki.cflmy.com NEXT_PUBLIC_SITE_KIND=global pnpm build
+
+# 国内站
+NEXT_PUBLIC_SITE_URL=https://wiki.cflmy.cn NEXT_PUBLIC_SITE_KIND=domestic pnpm build
+
+pnpm verify:sites <baseUrl> [<baseUrl> ...] --expected-snapshot=<id>
+```
+
+`edgeone.json` 负责 EdgeOne 的 `.md`/`.txt` rewrite；`vercel.json` 负责 Vercel 部署配置。两站使用同一快照与工具合同。
+
 ## 部署与回滚
 
-唯一生产路径是：通过门禁的候选 → Vercel Preview → 匿名 smoke → 晋升生产 → 生产回读。生产构建不得重新解析变动的 `main` 或 `latest`；必须使用同一固定提交、来源 SHA 与锁文件。
+共享门禁路径是：通过门禁的候选 → 两平台分别 Preview → 匿名 smoke → 独立晋升生产 → 各自生产回读。生产构建不得重新解析变动的 `main` 或 `latest`；必须使用同一固定提交、来源 SHA 与锁文件。单站失败不阻塞另一站，但不得把部分成功冒充双站完成。
 
 回滚使用上一正常 Vercel deployment，确认网页、Markdown、manifest 与 MCP 同时恢复到旧快照。详细步骤见仓库 `docs/deployment.md`。
 

@@ -10,6 +10,17 @@ try {
   if (first.snapshot_id !== second.snapshot_id) {
     throw new Error('snapshot generation is not deterministic');
   }
+
+  // The same frozen source must produce one snapshot identity regardless of
+  // which public site origin is used at build/deploy time.
+  const previousSite = process.env.NEXT_PUBLIC_SITE_URL;
+  process.env.NEXT_PUBLIC_SITE_URL = 'https://wiki.cflmy.cn';
+  const domestic = await buildSnapshot({ write: false });
+  if (previousSite === undefined) delete process.env.NEXT_PUBLIC_SITE_URL;
+  else process.env.NEXT_PUBLIC_SITE_URL = previousSite;
+  if (domestic.snapshot_id !== first.snapshot_id) {
+    throw new Error('snapshot_id depends on the public site origin');
+  }
   if (first.docs.length === 0) throw new Error('snapshot has no documents');
 
   for (const doc of first.docs) {

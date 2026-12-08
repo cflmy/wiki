@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import matter from 'gray-matter';
 import { defaultVisibleStatuses, docIdSchema, docStatuses, type DocStatus } from '../../lib/schema';
+import { PRIMARY_SITE_URL } from '../../lib/site';
 import {
   IMPORTED_MANIFEST,
   ROOT,
@@ -78,10 +79,6 @@ function stableStringify(value: unknown): string {
       .join(',')}}`;
   }
   return JSON.stringify(value);
-}
-
-function siteUrl(): string {
-  return (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://wiki.cflmy.com').replace(/\/+$/, '');
 }
 
 function localUrl(filePath: string): string {
@@ -162,7 +159,7 @@ async function loadLocalDocs(): Promise<SnapshotDoc[]> {
       url,
       markdown_url: `${url}.md`,
       raw_url: `/raw/${docId}.${extension}`,
-      canonical_url: `${siteUrl()}${url}`,
+      canonical_url: `${PRIMARY_SITE_URL}${url}`,
       content_path: relative,
       raw_file: path.relative(ROOT, rawFile).split(path.sep).join('/'),
       source: {

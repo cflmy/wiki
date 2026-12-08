@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { RootProvider } from 'fumadocs-ui/provider/next';
-import { appDescription, appName, isIndexable, siteUrl } from '@/lib/shared';
+import { appDescription, appName, canonicalUrlFor, isIndexable, siteUrl } from '@/lib/shared';
 import './global.css';
 
 export const metadata: Metadata = {
@@ -15,13 +15,13 @@ export const metadata: Metadata = {
   robots: isIndexable
     ? { index: true, follow: true }
     : { index: false, follow: false, nocache: true },
-  alternates: { canonical: '/' },
+  alternates: { canonical: canonicalUrlFor('/') },
   openGraph: {
     type: 'website',
     siteName: appName,
     title: appName,
     description: appDescription,
-    url: '/',
+    url: canonicalUrlFor('/'),
   },
 };
 

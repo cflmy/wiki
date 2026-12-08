@@ -1,8 +1,8 @@
 {
   "schema": "cflmy.wiki.snapshot",
   "schema_version": 1,
-  "snapshot_id": "fba7a910a7b37d3dd96883fa0378f1e17f80ab36456e3808b2c6de1bd5012e6d",
-  "generated_at": "2026-12-08T07:58:19.364Z",
+  "snapshot_id": "a8a43034f8c5c6a1dcec2e88726b5ccb0068799daecc33106d9afa1d0a9d27fc",
+  "generated_at": "2026-12-08T08:54:10.881Z",
   "generator": "scripts/build-snapshot.ts",
   "projects": [
     {
@@ -10,7 +10,7 @@
       "name": "Wiki 指南",
       "description": "CFLMY Wiki 自身的使用、来源、安全与维护说明。",
       "owner": "wiki-maintainers",
-      "docs": 6
+      "docs": 7
     },
     {
       "id": "marqdo",
@@ -760,7 +760,7 @@
         "repository": "cflmy/wiki",
         "commit": "local",
         "path": "content/local/wiki/index.mdx",
-        "sha256": "df87fcf8c6f96f1671fae7d012060b5673ae6e16e916a29c3bd3865463b72d4a",
+        "sha256": "9796e9b5bf60b15d3e14e4fad5ead79e3871da8eb35356342b633c659736cf4c",
         "url": null,
         "extension": "mdx"
       }
@@ -782,7 +782,7 @@
         "repository": "cflmy/wiki",
         "commit": "local",
         "path": "content/local/wiki/development.mdx",
-        "sha256": "5e0dfb33634ce0cf22b958e4cbaa55e8136335e40adb8e9fd6f7f0a5cba86b9b",
+        "sha256": "d0ff2976880c3afb7d3276f242bec0fd4d058fd0abeb13027cecaa7126ba5a39",
         "url": null,
         "extension": "mdx"
       }
@@ -804,7 +804,7 @@
         "repository": "cflmy/wiki",
         "commit": "local",
         "path": "content/local/index.mdx",
-        "sha256": "564de5b27f12650e36747adaef2804790f0fb9a5e25183e5438d9523c4c0d87b",
+        "sha256": "30bd0e06835b96ff7f0529bf20a4360afb17f0ef49867e6086578a51762d065f",
         "url": null,
         "extension": "mdx"
       }
@@ -826,7 +826,7 @@
         "repository": "cflmy/wiki",
         "commit": "local",
         "path": "content/local/wiki/mcp.mdx",
-        "sha256": "4eb2a8d385c447fb911d262ef9eddfdc65a7eaff7c99806950b79fc450865367",
+        "sha256": "826e3f404a6f73e94f10faf78e397da3db882e1dc2fb72b3268d155b3986f28d",
         "url": null,
         "extension": "mdx"
       }
@@ -848,7 +848,29 @@
         "repository": "cflmy/wiki",
         "commit": "local",
         "path": "content/local/wiki/security.mdx",
-        "sha256": "d38d8abcd1a527c235014b7279313f442ec40b3c504e6181e7fd10ad8c6815c8",
+        "sha256": "e8ed2fb58343bef396d89ff92286dd4f66626d0727df9267b16e1a1036224d3b",
+        "url": null,
+        "extension": "mdx"
+      }
+    },
+    {
+      "doc_id": "wiki/sites",
+      "project": "wiki",
+      "title": "双站与域名",
+      "description": "全球站与国内站的独立部署、统一快照、canonical 与站点切换。",
+      "status": "current",
+      "owner": "wiki-maintainers",
+      "url": "/docs/wiki/sites",
+      "markdown_url": "/docs/wiki/sites.md",
+      "raw_url": "/raw/wiki/sites.mdx",
+      "canonical_url": "https://wiki.cflmy.com/docs/wiki/sites",
+      "content_path": "content/local/wiki/sites.mdx",
+      "raw_file": "data/raw/wiki/sites.mdx",
+      "source": {
+        "repository": "cflmy/wiki",
+        "commit": "local",
+        "path": "content/local/wiki/sites.mdx",
+        "sha256": "233f5bcda461541fd496ab4a936e10ebb8cffcfe56f925554883ecf28c9cfb22",
         "url": null,
         "extension": "mdx"
       }
