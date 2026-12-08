@@ -19,7 +19,7 @@ owner: wiki-maintainers
 | 查看可读性、控制结构与链接诊断 | Lint |
 | 按固定协议验证消费者和适配器 | Conformance |
 
-Tool 安装前校验发行归档和 bundle 中的 manifest。检查 Tool 的真实代际与能力要求，确认命令注册后用 `marqdo tool list` 查看，移除时用 `marqdo tool remove COMMAND`。Tool 是当前用户权限下的独立进程，审查它的来源和可执行文件。项目语言运行时的能力授权与 Tool 进程权限各自管理。
+安装前校验 Tool 的发行归档和 bundle manifest。将 `requires.protocols` 声明的协议身份与能力同本机的[环境报告](protocols.mq.md)核对。注册后用 `marqdo tool list` 查看，移除时用 `marqdo tool remove COMMAND`。Tool 是当前用户权限下的独立进程，审查它的来源和可执行文件。项目语言运行时的能力授权与 Tool 进程权限各自管理。
 
 ## 为文档选择能力边界
 
@@ -34,4 +34,4 @@ Tool 安装前校验发行归档和 bundle 中的 manifest。检查 Tool 的真�
 
 Foreign 的现行底层是 F-A 单次受控调用。已登记的解释器和真实环境决定能否执行。同一 Code 资源可以被明确引用，围栏在静态检查与页面阅读时只作为知识数据。长任务监督、进程树取消、统一 Shell 和 PowerShell Provider 及细粒度授权仍属外联演进设计，使用这些能力前须查看已交付的公开合同和冻结制品。
 
-继续阅读 [工具作者合同](https://github.com/cflmy/marqdo-cli/blob/85a006e71e40b0d37aac9af477afe0ad7bfcdf89/spec/cli-tool.md)、[扩展选择与锁](https://github.com/cflmy/marqdo-cli/blob/85a006e71e40b0d37aac9af477afe0ad7bfcdf89/spec/extension-selection.md)及 [Foreign 当前规范](https://github.com/cflmy/marqdo-cli/blob/85a006e71e40b0d37aac9af477afe0ad7bfcdf89/spec/foreign.md)。官方制品查 [Tool Releases](https://github.com/cflmy/marqdo-tool/releases)、[Std Releases](https://github.com/cflmy/marqdo-std/releases)和 [Ext Releases](https://github.com/cflmy/marqdo-ext/releases)。
+继续阅读 [工具作者合同](https://github.com/cflmy/marqdo-cli/blob/97fc603da8cb0fa4bd62a161ba7e869331c89102/spec/cli-tool.md)、[扩展选择与锁](https://github.com/cflmy/marqdo-cli/blob/85a006e71e40b0d37aac9af477afe0ad7bfcdf89/spec/extension-selection.md)及 [Foreign 当前规范](https://github.com/cflmy/marqdo-cli/blob/85a006e71e40b0d37aac9af477afe0ad7bfcdf89/spec/foreign.md)。官方制品查 [Tool Releases](https://github.com/cflmy/marqdo-tool/releases)、[Std Releases](https://github.com/cflmy/marqdo-std/releases)和 [Ext Releases](https://github.com/cflmy/marqdo-ext/releases)。

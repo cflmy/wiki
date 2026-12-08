@@ -13,7 +13,7 @@ Lint 使用 CLI 静态分析提供的原文、标题单元和载荷位置，检�
 
 ## 选择兼容组合
 
-公开 Tool [lint-v3.1.0-beta.1](https://github.com/cflmy/marqdo-tool/releases/tag/lint-v3.1.0-beta.1) 的 manifest 使用 CLI Tool 1 和 Analysis 3。可搭配 [CLI 3.1.0-beta.1](https://github.com/cflmy/marqdo-cli/releases/tag/v3.1.0-beta.1) 做文档质量检查。CLI 3.1.1-beta.1 已切换至 Analysis 4 与 Tool 2。迁移期间分别固定文档 Lint 和当前 CLI 静态验证的工具链。使用新代际的 Lint 发行前，请查实际制品的 manifest 与环境要求。
+[lint-v3.1.0-beta.1](https://github.com/cflmy/marqdo-tool/releases/tag/lint-v3.1.0-beta.1) 使用旧版 Tool manifest 和 Analysis 格式，可搭配 [CLI 3.1.0-beta.1](https://github.com/cflmy/marqdo-cli/releases/tag/v3.1.0-beta.1) 复现。迁移到[无版本号合同](protocols.mq.md)时，先检查 Lint 制品的 manifest 和实际环境报告，确认所需的 Analysis 能力和 Tool 安装都通过。迁移期间可分别固定可运行的历史 Lint 组合和用于静态检查的当前 CLI。
 
 ## 常用命令
 
