@@ -89,8 +89,8 @@ npx --yes vercel@68.7.0 deploy --prebuilt --prod
 `edgeone.json` 已声明：
 
 - `installCommand`：`npm install --global pnpm@12.26.0 && pnpm install --frozen-lockfile`
-- `buildCommand`：`pnpm build`
-- `nodeVersion`：`22.11.0`
+- `buildCommand`：`NODE_OPTIONS=--experimental-require-module pnpm build`（兼容 Node 22.11 的 `require(ESM)`；Node 22.21.1 已原生支持）
+- `nodeVersion`：`22.21.1`
 - `.md`、`.txt` 的 EdgeOne rewrites（EdgeOne 不支持 Next.js 内置 rewrites）
 - 根 `/docs.md` 单独映射
 

@@ -2,7 +2,7 @@
   "schema": "cflmy.wiki.snapshot",
   "schema_version": 1,
   "snapshot_id": "a8a43034f8c5c6a1dcec2e88726b5ccb0068799daecc33106d9afa1d0a9d27fc",
-  "generated_at": "2026-12-08T08:54:10.881Z",
+  "generated_at": "2026-12-08T09:21:58.744Z",
   "generator": "scripts/build-snapshot.ts",
   "projects": [
     {

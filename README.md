@@ -97,6 +97,14 @@ data/snapshot/manifest.json（snapshot_id，与站点域名无关）
 | `.github/workflows/` | 共享门禁、来源同步、双平台独立部署 |
 | `docs/` | 开发、部署、安全、ADR 与验收记录 |
 
+
+## 品牌资源
+
+- `app/favicon.ico`：透明背景的白色站点图标。
+- `public/brand/logo-black.svg`：浅色模式的黑色站点 logo。
+- `public/brand/logo-white.svg`：深色模式的白色站点 logo。
+- 导航使用 `SiteLogo`，通过 CSS 随 Fumadocs 深色主题切换；品牌资源不引入第三方远程加载。
+
 ## 双站公共合同
 
 两站使用相同路径与 `doc_id`：

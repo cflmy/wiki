@@ -1,10 +1,11 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
-import { appName, gitConfig } from '@/lib/shared';
+import { SiteLogo } from '@/components/site-logo';
+import { gitConfig } from '@/lib/shared';
 
 export function baseOptions(): BaseLayoutProps {
   return {
     nav: {
-      title: appName,
+      title: <SiteLogo />,
       url: '/',
     },
     githubUrl: `https://github.com/${gitConfig.user}/${gitConfig.repo}`,
