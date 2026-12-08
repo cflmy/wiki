@@ -29,7 +29,7 @@
 `/raw/<doc_id>.<ext>`：
 
 - 只通过 manifest `raw_url` 映射；
-- 读取 `data/raw` 下文件并校验 SHA-256；
+- 从服务端 bundle 的 `raw-embedded.json` 读取原始字节并校验 SHA-256；
 - 返回 `text/plain; charset=utf-8`、`X-Content-Type-Options: nosniff`、`X-Robots-Tag: noindex`；
 - 不按扩展名嗅探，不执行 `.mq.md`。
 

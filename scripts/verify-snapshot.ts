@@ -23,10 +23,18 @@ try {
   }
   if (first.docs.length === 0) throw new Error('snapshot has no documents');
 
+  const embedded = JSON.parse(
+    await fs.readFile(path.join(ROOT, 'data/snapshot/raw-embedded.json'), 'utf8'),
+  ) as Record<string, string>;
   for (const doc of first.docs) {
     const raw = await fs.readFile(path.join(ROOT, doc.raw_file));
     if (sha256(raw) !== doc.source.sha256) {
       throw new Error(`raw bytes do not match source sha256: ${doc.doc_id}`);
+    }
+    const encoded = embedded[doc.raw_url];
+    if (!encoded) throw new Error(`raw file is not embedded: ${doc.doc_id}`);
+    if (sha256(Buffer.from(encoded, 'base64')) !== doc.source.sha256) {
+      throw new Error(`embedded raw bytes do not match source sha256: ${doc.doc_id}`);
     }
     const content = await fs.readFile(path.join(ROOT, doc.content_path), 'utf8');
     if (!content.startsWith('---\n')) {

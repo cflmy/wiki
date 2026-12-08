@@ -6,11 +6,6 @@ const withMDX = createMDX();
 const config = {
   reactStrictMode: true,
   poweredByHeader: false,
-  outputFileTracingIncludes: {
-    '/api/mcp': ['./data/**/*.json'],
-    '/raw/[...path]': ['./data/snapshot/**/*.json', './data/raw/**/*'],
-    '/knowledge/manifest.json': ['./data/snapshot/**/*.json'],
-  },
   async rewrites() {
     return [
       {

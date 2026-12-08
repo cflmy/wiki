@@ -1,16 +1,10 @@
-import { createHash } from 'node:crypto';
-import fs from 'node:fs/promises';
-import path from 'node:path';
+import rawEmbedded from '@/data/snapshot/raw-embedded.json';
 import { manifest } from '@/lib/snapshot';
-
-const ROOT = process.cwd();
-
-function sha256(bytes: Buffer): string {
-  return createHash('sha256').update(bytes).digest('hex');
-}
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
+
+type EmbeddedRaw = Record<string, string>;
 
 function errorResponse(status: number, code: string, message: string, suggestion: string) {
   return Response.json(
@@ -32,32 +26,20 @@ export async function GET(_req: Request, { params }: RouteContext<'/raw/[...path
     );
   }
 
-  const rawRoot = path.join(ROOT, 'data', 'raw');
-  const relativeRaw = rawUrl.slice('/raw/'.length);
-  const absolute = path.join(rawRoot, relativeRaw);
-  const relative = path.relative(rawRoot, absolute);
-  if (relative.startsWith('..') || path.isAbsolute(relative)) {
+  const encoded = (rawEmbedded as EmbeddedRaw)[rawUrl];
+  if (!encoded) {
     return errorResponse(
       500,
       'wiki.snapshot_mismatch',
-      'The raw file mapping is outside the workspace.',
+      'The raw file recorded in the manifest is missing from the server bundle.',
       'Rebuild the snapshot and redeploy; do not serve this result.',
     );
   }
 
-  let bytes: Buffer;
-  try {
-    bytes = await fs.readFile(absolute);
-  } catch {
-    return errorResponse(
-      500,
-      'wiki.snapshot_mismatch',
-      'The raw file recorded in the manifest is missing.',
-      'Rebuild the snapshot and redeploy.',
-    );
-  }
-
-  if (sha256(bytes) !== doc.source.sha256) {
+  const bytes = Buffer.from(encoded, 'base64');
+  const { createHash } = await import('node:crypto');
+  const digest = createHash('sha256').update(bytes).digest('hex');
+  if (digest !== doc.source.sha256) {
     return errorResponse(
       500,
       'wiki.snapshot_mismatch',
@@ -66,7 +48,7 @@ export async function GET(_req: Request, { params }: RouteContext<'/raw/[...path
     );
   }
 
-  const filename = path.basename(doc.raw_url);
+  const filename = rawUrl.slice(rawUrl.lastIndexOf('/') + 1);
   return new Response(new Uint8Array(bytes), {
     status: 200,
     headers: {

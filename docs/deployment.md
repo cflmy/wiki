@@ -92,6 +92,7 @@ npx --yes vercel@68.7.0 deploy --prebuilt --prod
 - `buildCommand`：`NODE_OPTIONS=--experimental-require-module pnpm build`（兼容 Node 22.11 的 `require(ESM)`；Node 22.21.1 已原生支持）
 - `nodeVersion`：`22.21.1`
 - `pnpm-workspace.yaml` 的 `publicHoistPattern: ['*']` 与 `.npmrc` 的 `public-hoist-pattern[]=*`：满足 EdgeOne OpenNext 插件对根 `node_modules` 的要求。
+- 原始文件通过 `data/snapshot/raw-embedded.json` 进入函数 bundle；已移除 `outputFileTracingIncludes` 对 `data/` 静态文件的追踪，避免 OpenNext `onBuild` 对 traced 静态资源执行 unlink 时出现 ENOENT。
 - `.md`、`.txt` 的 EdgeOne rewrites（EdgeOne 不支持 Next.js 内置 rewrites）
 - 根 `/docs.md` 单独映射
 

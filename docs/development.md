@@ -39,6 +39,7 @@ pnpm dev
 | `data/imported-manifest.json` | 外部导入记录 |
 | `data/snapshot/sources.lock.json` | 固定来源 commit |
 | `data/snapshot/manifest.json` | 发布快照与 `snapshot_id` |
+| `data/snapshot/raw-embedded.json` | 原始字节的 base64 服务端副本；避免 EdgeOne 对 traced 静态文件执行 unlink |
 | `lib/source.ts` | 唯一 Fumadocs Source 与 LLMS 渲染器 |
 | `lib/search.ts` | Web 与 MCP 共享的搜索索引 |
 | `lib/mcp.ts` | 只读 MCP 工具 |
@@ -81,7 +82,7 @@ pnpm dev
 - 计算每篇文档的内容哈希与原始字节 SHA-256
 - 按 `doc_id` 排序
 - 生成规范化 JSON，计算 `snapshot_id`
-- 写 `data/snapshot/manifest.json` 与 `raw-index.json`
+- 写 `data/snapshot/manifest.json` 与 `data/snapshot/raw-embedded.json`（原始字节 base64，供函数内读取）
 
 `generated_at` 不参与 `snapshot_id`。相同来源、配置、生成规则与固定环境变量应得到相同 `snapshot_id`；`pnpm verify:snapshot` 会运行两次并比较。
 

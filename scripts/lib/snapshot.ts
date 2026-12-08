@@ -309,16 +309,20 @@ export async function buildSnapshot(options: { write?: boolean } = {}): Promise<
   };
 
   if (options.write !== false) {
-    const rawIndexPath = path.join(ROOT, 'data/snapshot/raw-index.json');
+    const rawEmbeddedPath = path.join(ROOT, 'data/snapshot/raw-embedded.json');
     assertInside(ROOT, manifestPath);
-    assertInside(ROOT, rawIndexPath);
-    const rawIndex: Record<string, string> = {};
-    for (const doc of docs) rawIndex[doc.raw_url] = doc.raw_file;
+    assertInside(ROOT, rawEmbeddedPath);
+    const rawEmbedded: Record<string, string> = {};
+    for (const doc of docs) {
+      rawEmbedded[doc.raw_url] = (await fs.readFile(path.join(ROOT, doc.raw_file))).toString(
+        'base64',
+      );
+    }
     await fs.writeFile(
       manifestPath,
       `${JSON.stringify(snapshot, null, 2)}\n`,
     );
-    await fs.writeFile(rawIndexPath, `${JSON.stringify(rawIndex, null, 2)}\n`);
+    await fs.writeFile(rawEmbeddedPath, `${JSON.stringify(rawEmbedded)}\n`);
   }
 
   return snapshot;
