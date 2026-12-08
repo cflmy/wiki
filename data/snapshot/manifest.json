@@ -1,8 +1,8 @@
 {
   "schema": "cflmy.wiki.snapshot",
   "schema_version": 1,
-  "snapshot_id": "a8a43034f8c5c6a1dcec2e88726b5ccb0068799daecc33106d9afa1d0a9d27fc",
-  "generated_at": "2026-12-08T09:21:58.744Z",
+  "snapshot_id": "5b44028fe9c594a82f67a78a2623c80054f3c94622560802e5a147be747f50cd",
+  "generated_at": "2026-12-08T11:27:51.235Z",
   "generator": "scripts/build-snapshot.ts",
   "projects": [
     {
@@ -17,7 +17,7 @@
       "name": "Marqdo",
       "description": "以 Markdown 为源文档的编程语言与工具链：规范、架构、CLI 合同与发行政策。",
       "owner": "marqdo-cli",
-      "docs": 32
+      "docs": 41
     }
   ],
   "sources": [
@@ -741,6 +741,204 @@
         "sha256": "4635bf18affcc1e8deedec562b1fab87d237a5ea09200c119bc7500d16cecac2",
         "url": "https://github.com/cflmy/marqdo/blob/73ff983638a07642873c184fc264331c96cd8b48/docs/REPOSITORY-TASKS.md",
         "extension": "md"
+      }
+    },
+    {
+      "doc_id": "marqdo/guide",
+      "project": "marqdo",
+      "title": "Marqdo 文档导航",
+      "description": "从编写第一份可执行文档到集成工具、维护发行的阅读路径。",
+      "status": "reference",
+      "owner": "wiki-maintainers",
+      "url": "/docs/marqdo/guide",
+      "markdown_url": "/docs/marqdo/guide.md",
+      "raw_url": "/raw/marqdo/guide.mq.md",
+      "canonical_url": "https://wiki.cflmy.com/docs/marqdo/guide",
+      "content_path": "content/local/marqdo/guide/index.mq.md",
+      "raw_file": "data/raw/marqdo/guide.mq.md",
+      "source": {
+        "repository": "cflmy/wiki",
+        "commit": "local",
+        "path": "content/local/marqdo/guide/index.mq.md",
+        "sha256": "98bcae5d4ea4dc512fc8ed2b550d156d2e20b9c18fc0cefa592b6d8f13f9f165",
+        "url": null,
+        "extension": "mq.md"
+      }
+    },
+    {
+      "doc_id": "marqdo/guide/architecture",
+      "project": "marqdo",
+      "title": "Marqdo 架构导读",
+      "description": "从 Markdown 到 IR 和求值，理解 Engine、Native Host、生态分层与公共源码投影。",
+      "status": "reference",
+      "owner": "wiki-maintainers",
+      "url": "/docs/marqdo/guide/architecture",
+      "markdown_url": "/docs/marqdo/guide/architecture.md",
+      "raw_url": "/raw/marqdo/guide/architecture.mq.md",
+      "canonical_url": "https://wiki.cflmy.com/docs/marqdo/guide/architecture",
+      "content_path": "content/local/marqdo/guide/architecture.mq.md",
+      "raw_file": "data/raw/marqdo/guide/architecture.mq.md",
+      "source": {
+        "repository": "cflmy/wiki",
+        "commit": "local",
+        "path": "content/local/marqdo/guide/architecture.mq.md",
+        "sha256": "3f2995a25cbc8f62541a452fd07e756e718c10e13029bcb34b7fe59569f363aa",
+        "url": null,
+        "extension": "mq.md"
+      }
+    },
+    {
+      "doc_id": "marqdo/guide/lint",
+      "project": "marqdo",
+      "title": "Marqdo Lint 使用指南",
+      "description": "选择兼容的 CLI 与 Lint，用官方可读性规则检查 mq.md、定位链接问题和验证修复。",
+      "status": "reference",
+      "owner": "wiki-maintainers",
+      "url": "/docs/marqdo/guide/lint",
+      "markdown_url": "/docs/marqdo/guide/lint.md",
+      "raw_url": "/raw/marqdo/guide/lint.mq.md",
+      "canonical_url": "https://wiki.cflmy.com/docs/marqdo/guide/lint",
+      "content_path": "content/local/marqdo/guide/lint.mq.md",
+      "raw_file": "data/raw/marqdo/guide/lint.mq.md",
+      "source": {
+        "repository": "cflmy/wiki",
+        "commit": "local",
+        "path": "content/local/marqdo/guide/lint.mq.md",
+        "sha256": "b0822b1e80b4d180e069a8d12f8cd1935927dd03d3c119f542a24a12f884bf9c",
+        "url": null,
+        "extension": "mq.md"
+      }
+    },
+    {
+      "doc_id": "marqdo/guide/mqdh",
+      "project": "marqdo",
+      "title": "MQDH 桌面、运行时与更新",
+      "description": "区分可下载的 MQDH 资产、用户安装路径、托管运行时与分层更新设计。",
+      "status": "reference",
+      "owner": "wiki-maintainers",
+      "url": "/docs/marqdo/guide/mqdh",
+      "markdown_url": "/docs/marqdo/guide/mqdh.md",
+      "raw_url": "/raw/marqdo/guide/mqdh.mq.md",
+      "canonical_url": "https://wiki.cflmy.com/docs/marqdo/guide/mqdh",
+      "content_path": "content/local/marqdo/guide/mqdh.mq.md",
+      "raw_file": "data/raw/marqdo/guide/mqdh.mq.md",
+      "source": {
+        "repository": "cflmy/wiki",
+        "commit": "local",
+        "path": "content/local/marqdo/guide/mqdh.mq.md",
+        "sha256": "a1324a2f66598d5f7fe08baa4ca7904b50f4834acc37cdf3640c83897e814baa",
+        "url": null,
+        "extension": "mq.md"
+      }
+    },
+    {
+      "doc_id": "marqdo/guide/protocols",
+      "project": "marqdo",
+      "title": "Marqdo 公共协议与可操作诊断",
+      "description": "为工具作者说明 Analysis、Observation、环境能力、CLI Tool 兼容性和错误恢复。",
+      "status": "reference",
+      "owner": "wiki-maintainers",
+      "url": "/docs/marqdo/guide/protocols",
+      "markdown_url": "/docs/marqdo/guide/protocols.md",
+      "raw_url": "/raw/marqdo/guide/protocols.mq.md",
+      "canonical_url": "https://wiki.cflmy.com/docs/marqdo/guide/protocols",
+      "content_path": "content/local/marqdo/guide/protocols.mq.md",
+      "raw_file": "data/raw/marqdo/guide/protocols.mq.md",
+      "source": {
+        "repository": "cflmy/wiki",
+        "commit": "local",
+        "path": "content/local/marqdo/guide/protocols.mq.md",
+        "sha256": "cf772e49c0c7676841b2480fb3ba5fdaaa9162624385562391f02da309465ac2",
+        "url": null,
+        "extension": "mq.md"
+      }
+    },
+    {
+      "doc_id": "marqdo/guide/quickstart",
+      "project": "marqdo",
+      "title": "Marqdo 快速入门",
+      "description": "选择和校验 CLI 归档，创建文档项目，检查、调用与排查常见失败。",
+      "status": "reference",
+      "owner": "wiki-maintainers",
+      "url": "/docs/marqdo/guide/quickstart",
+      "markdown_url": "/docs/marqdo/guide/quickstart.md",
+      "raw_url": "/raw/marqdo/guide/quickstart.mq.md",
+      "canonical_url": "https://wiki.cflmy.com/docs/marqdo/guide/quickstart",
+      "content_path": "content/local/marqdo/guide/quickstart.mq.md",
+      "raw_file": "data/raw/marqdo/guide/quickstart.mq.md",
+      "source": {
+        "repository": "cflmy/wiki",
+        "commit": "local",
+        "path": "content/local/marqdo/guide/quickstart.mq.md",
+        "sha256": "6edc8d0c52cc1b5fdde5d15d3a2580651d8c2251883fb190b0d51b27e492a8fb",
+        "url": null,
+        "extension": "mq.md"
+      }
+    },
+    {
+      "doc_id": "marqdo/guide/release",
+      "project": "marqdo",
+      "title": "Marqdo 发行操作手册",
+      "description": "维护者从范围确认和冻结候选，到官方发布、制品回读、镜像、官网投影和撤回的操作指南。",
+      "status": "reference",
+      "owner": "wiki-maintainers",
+      "url": "/docs/marqdo/guide/release",
+      "markdown_url": "/docs/marqdo/guide/release.md",
+      "raw_url": "/raw/marqdo/guide/release.mq.md",
+      "canonical_url": "https://wiki.cflmy.com/docs/marqdo/guide/release",
+      "content_path": "content/local/marqdo/guide/release.mq.md",
+      "raw_file": "data/raw/marqdo/guide/release.mq.md",
+      "source": {
+        "repository": "cflmy/wiki",
+        "commit": "local",
+        "path": "content/local/marqdo/guide/release.mq.md",
+        "sha256": "e157b473858845e5b1a56cbbf3ddf723cbfd0fb93f7fea93c1ce9bf8a866daed",
+        "url": null,
+        "extension": "mq.md"
+      }
+    },
+    {
+      "doc_id": "marqdo/guide/syntax",
+      "project": "marqdo",
+      "title": "Marqdo 语法与文档编写",
+      "description": "理解 Knowledge 和 Exec、执行载体、函数参数、控制流、静态绑定与导航链接。",
+      "status": "reference",
+      "owner": "wiki-maintainers",
+      "url": "/docs/marqdo/guide/syntax",
+      "markdown_url": "/docs/marqdo/guide/syntax.md",
+      "raw_url": "/raw/marqdo/guide/syntax.mq.md",
+      "canonical_url": "https://wiki.cflmy.com/docs/marqdo/guide/syntax",
+      "content_path": "content/local/marqdo/guide/syntax.mq.md",
+      "raw_file": "data/raw/marqdo/guide/syntax.mq.md",
+      "source": {
+        "repository": "cflmy/wiki",
+        "commit": "local",
+        "path": "content/local/marqdo/guide/syntax.mq.md",
+        "sha256": "693706d8ed1192a0d7150547eace30a977cea016fe3a0b0ea35f3222f76555b3",
+        "url": null,
+        "extension": "mq.md"
+      }
+    },
+    {
+      "doc_id": "marqdo/guide/tools-and-extensions",
+      "project": "marqdo",
+      "title": "Marqdo 工具、标准库与扩展",
+      "description": "从文档消费和运行时能力两个角度，选择 Tool、Std、Package、Plugin、Provider 或 Foreign。",
+      "status": "reference",
+      "owner": "wiki-maintainers",
+      "url": "/docs/marqdo/guide/tools-and-extensions",
+      "markdown_url": "/docs/marqdo/guide/tools-and-extensions.md",
+      "raw_url": "/raw/marqdo/guide/tools-and-extensions.mq.md",
+      "canonical_url": "https://wiki.cflmy.com/docs/marqdo/guide/tools-and-extensions",
+      "content_path": "content/local/marqdo/guide/tools-and-extensions.mq.md",
+      "raw_file": "data/raw/marqdo/guide/tools-and-extensions.mq.md",
+      "source": {
+        "repository": "cflmy/wiki",
+        "commit": "local",
+        "path": "content/local/marqdo/guide/tools-and-extensions.mq.md",
+        "sha256": "c7117209e9c7777a8c2f6f0a991de8474bcecbfc302cce94e683cab21b9d2137",
+        "url": null,
+        "extension": "mq.md"
       }
     },
     {

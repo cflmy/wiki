@@ -1,6 +1,7 @@
-import { llms, loader } from 'fumadocs-core/source';
+import { getSlugs, llms, loader } from 'fumadocs-core/source';
 import { metaSchema } from 'fumadocs-core/source/schema';
 import { defineDocs } from 'fumadocs-mdx/macro';
+import { asMarkdownPath } from '@/lib/document-path';
 import { defaultVisibleStatuses, wikiPageSchema } from '@/lib/schema';
 import { getSnapshotId } from '@/lib/snapshot';
 import { absoluteUrl, canonicalUrlFor, docsRoute, siteUrl } from '@/lib/shared';
@@ -26,7 +27,15 @@ export const source = loader(
     local: local.toFumadocsSource(),
     imported: imported.toFumadocsSource(),
   },
-  { baseUrl: docsRoute },
+  {
+    baseUrl: docsRoute,
+    slugs(file, next) {
+      if (file.type === 'local' && /\.mq\.md$/i.test(file.path)) {
+        return getSlugs(asMarkdownPath(file.path));
+      }
+      return next();
+    },
+  },
 );
 
 export const docsLlms = llms(source, {

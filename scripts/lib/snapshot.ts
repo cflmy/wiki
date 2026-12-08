@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import matter from 'gray-matter';
+import { asMarkdownPath } from '../../lib/document-path';
 import { defaultVisibleStatuses, docIdSchema, docStatuses, type DocStatus } from '../../lib/schema';
 import { PRIMARY_SITE_URL } from '../../lib/site';
 import {
@@ -83,14 +84,14 @@ function stableStringify(value: unknown): string {
 
 function localUrl(filePath: string): string {
   const relative = path.relative(LOCAL_DIR, filePath).split(path.sep).join('/');
-  const withoutExtension = relative.replace(/\.mdx?$/i, '');
+  const withoutExtension = asMarkdownPath(relative).replace(/\.mdx?$/i, '');
   const segments = withoutExtension.split('/');
   if (segments.at(-1) === 'index') segments.pop();
   return segments.length === 0 ? '/docs' : `/docs/${segments.join('/')}`;
 }
 
 function localRawExtension(filePath: string): string {
-  return filePath.toLowerCase().endsWith('.mdx') ? 'mdx' : 'md';
+  return filePath.toLowerCase().match(/\.(mq\.md|mdx?)$/)?.[1] ?? 'md';
 }
 
 async function walk(directory: string): Promise<string[]> {
