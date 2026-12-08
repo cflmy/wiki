@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm build",
+  "trailingSlash": false,
+  "regions": ["hkg1"],
+  "functions": {
+    "app/api/mcp/route.ts": {
+      "maxDuration": 30
+    }
+  }
+}

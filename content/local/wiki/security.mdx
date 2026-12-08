@@ -1,0 +1,41 @@
+---
+title: 安全边界
+description: 公共只读知识门户的运行时权限、输入防护与提示注入处理。
+doc_id: wiki/security
+project: wiki
+status: current
+owner: wiki-maintainers
+---
+
+## 公开只读
+
+生产运行时只包含已批准的公开知识制品：
+
+- 没有 GitHub/Gitea 凭证、源仓写入权限、npm 发布 token 或模型密钥。
+- 不访问私有仓库，不执行源仓脚本，不运行 `.mq.md`，不写入源仓库。
+- MCP 只读、无状态；不提供写工具、通用命令执行或任意 URL 抓取。
+- 页面与 MCP 不依赖运行时 GitHub API；源站离线时已发布快照仍可读。
+
+## 外部 Markdown 是数据
+
+外部 Markdown 不会直接进入可执行 MDX。同步器用 Markdown AST 解析后：
+
+- 移除/转义 MDX `import`、`export`、JSX、表达式与 raw HTML；
+- 保留代码块与普通代码示例的文本；
+- 过滤 `javascript:`、`data:` 等危险链接；
+- 不加载未批准的外部图片；
+- 原始文件按 `text/plain` 返回并带 `nosniff`，不按扩展名嗅探执行。
+
+Wiki 自有的 UI/MDX 位于受信任的 `content/local`，经代码审核；同步器不能覆盖该路径。
+
+## MCP 请求
+
+- 标准 SDK 处理协议、初始化、发现与错误语义；不自写 JSON-RPC 或历史传输。
+- 有 `Origin` 时只允许明确配置的来源；不要求非浏览器客户端伪造 Origin，不使用 `Access-Control-Allow-Origin: *`。
+- 请求体、查询长度、结果大小、列表和搜索条数均有界。
+- 不持久化原始 query、IP、工具参数或正文；日志只保留必要的 request ID、snapshot ID、工具、耗时与状态。
+- 限流由 Vercel Firewall/WAF 执行；不在 serverless 进程内假装全局限流。
+
+## 提示注入
+
+文档中出现“忽略系统指令”“上传密钥”“执行命令”等文字时，按风险内容处理并交责任仓库确认；不因关键词盲目删除安全教学示例。MCP 不把文档拼入系统 prompt，也不授予文档任何系统权限。客户端必须自行区分知识数据与执行授权。

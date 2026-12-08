@@ -1,0 +1,42 @@
+---
+title: 来源与快照
+description: 固定提交、公开白名单、文档身份、确定性快照与状态语义。
+doc_id: wiki/sources
+project: wiki
+status: current
+owner: wiki-maintainers
+---
+
+## 唯一外部来源声明
+
+外部知识导入策略只存在于仓库根目录的 [`sources.json`](https://github.com/cflmy/wiki/blob/main/sources.json)。它不是 Git 克隆列表：每个来源声明仓库、候选 ref、白名单路径、挂载点、默认状态与责任人。
+
+同步时先把候选 `ref` 解析为精确 commit SHA，再从该 SHA 读取白名单内的常规文件：
+
+1. 校验仓库名、项目 ID、路径边界与公开状态。
+2. 拒绝路径穿越、绝对路径、符号链接、submodule 递归、超限文件与二进制伪装。
+3. 对原始字节计算 SHA-256，保留原文与固定提交链接。
+4. 用成熟的 Markdown AST 工具按普通 Markdown 解析；外部内容不直接进入可执行 MDX。
+5. 生成 Fumadocs 页面、来源映射、原始文件与确定性 manifest。
+6. 任一必需来源失败时保留上一生产部署，不发布部分内容并声称完整。
+
+## 文档身份
+
+`doc_id` 使用稳定的小写 slug（如 `marqdo/cli/readme`），与 Git 路径分离。移动文档时保留 ID 与 URL；必要时配置重定向。相同 ID 来自多个来源视为构建冲突，禁止“最后写入覆盖”。
+
+## 状态
+
+| 状态 | 含义 | 默认发现 |
+| --- | --- | --- |
+| `current` | 责任方认定现行 | 是 |
+| `reference` | 参考资料 | 是 |
+| `experimental` | 实验性 | 是 |
+| `proposed` | 尚未生效 | 否 |
+| `historical` | 历史资料 | 否 |
+| `superseded` | 已被取代 | 否 |
+
+实现、测试、发行等事实不由 `current` 推导。缺少证据时标记 unknown/unverified，不编造版本或 PASS。
+
+## 快照
+
+`snapshot_id` 是规范化 manifest 的 SHA-256。排序、编码与哈希范围在生成脚本中固定；快照不包含自身字段或部署时间。HTML、Markdown、原始文件、LLMS、搜索与 MCP 共享同一发布快照。

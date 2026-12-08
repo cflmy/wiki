@@ -1,0 +1,59 @@
+{
+  "name": "cflmy-wiki",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CFLMY public knowledge portal: Fumadocs, Next.js, LLMS and a read-only remote MCP endpoint.",
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=22 <25"
+  },
+  "scripts": {
+    "dev": "tsx scripts/build-snapshot.ts && next dev",
+    "build": "tsx scripts/build-snapshot.ts && next build",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "oxlint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "sync": "tsx scripts/sync-sources.ts",
+    "verify:snapshot": "tsx scripts/verify-snapshot.ts",
+    "verify:mcp": "tsx scripts/verify-mcp.ts",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm verify:snapshot"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.4.0",
+    "fumadocs-core": "16.20.0",
+    "fumadocs-mdx": "16.0.0",
+    "fumadocs-ui": "npm:@fumadocs/base-ui@16.20.0",
+    "gray-matter": "4.0.3",
+    "lucide-react": "1.89.0",
+    "mcp-handler": "2.5.0",
+    "next": "16.5.1",
+    "picomatch": "4.0.7",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remark-gfm": "4.0.1",
+    "remark-parse": "11.0.0",
+    "unified": "11.0.5",
+    "zod": "4.6.7",
+    "mdast-util-to-markdown": "2.2.6",
+    "mdast-util-gfm": "3.1.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.4.0",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/mdx": "2.0.14",
+    "@types/node": "26.6.11",
+    "@types/picomatch": "4.0.3",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "oxlint": "1.97.0",
+    "postcss": "8.5.34",
+    "tailwindcss": "4.3.5",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2",
+    "@types/mdast": "4.0.4"
+  },
+  "type": "module"
+}

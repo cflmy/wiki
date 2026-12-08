@@ -1,0 +1,68 @@
+---
+title: MCP 接入
+description: 使用任意兼容 MCP 的客户端连接 CFLMY Wiki 的只读远程知识端点。
+doc_id: wiki/mcp
+project: wiki
+status: current
+owner: wiki-maintainers
+---
+
+CFLMY Wiki 提供一个**无状态、只读**的标准 Streamable HTTP MCP endpoint：
+
+```text
+https://wiki.cflmy.com/api/mcp
+```
+
+> 域名与 Vercel 生产部署需由仓库所有者完成；在完成前，请以实际部署 URL 替换示例。部署状态记录在仓库的验收文档中，不把本地 smoke 当作生产验收。
+
+## 客户端配置
+
+不同客户端的配置格式可能不同，通用形态如下：
+
+```json
+{
+  "mcpServers": {
+    "cflmy-wiki": {
+      "url": "https://wiki.cflmy.com/api/mcp"
+    }
+  }
+}
+```
+
+不需要账户、token、Cookie 或本地运行时。浏览器之外的 MCP 客户端通常不发送 `Origin`；如果发送，必须来自允许的来源。
+
+## 工具
+
+工具名与输入在首版冻结，新增只读工具不要求客户端升级。
+
+| 工具 | 输入 | 作用 |
+| --- | --- | --- |
+| `list_pages` | `project?`、`status?`、`limit?` | 列出有界文档目录 |
+| `search` | `query`、`project?`、`status?`、`limit?` | 检索章节与片段 |
+| `get_page` | `doc_id`、`section?` | 读取 Markdown，带来源与完整性标志 |
+| `get_source` | `doc_id` | 查询固定提交、路径、SHA-256 与原始文件地址 |
+
+`doc_id` 是稳定身份，例如 `marqdo/cli/readme`，与 Git 路径分离。HTML 地址为 `/docs/<doc_id>`，Markdown 为 `/docs/<doc_id>.md`，原始文件为 `/raw/<doc_id>.<扩展名>`。
+
+## 边界与错误
+
+- 所有工具只读，不提供写入、执行、任意 URL 抓取或文件上传。
+- 搜索默认 10 条、上限 20；查询最长 256 个 Unicode 字符；目录每页最多 100 条。
+- 单次工具文本结果目标不超过 64 KiB。超限时返回有界章节，并明确 `complete: false`，不会截断后声称完整。
+- 请求体上限 64 KiB；超限、未知项目、未知文档、查询过长等返回稳定错误码与真实下一步。
+- 快照不一致时停止发布或拒绝结果，并提示重新读取 manifest。
+
+错误示例：
+
+```json
+{
+  "error": {
+    "code": "wiki.document_not_found",
+    "message": "Document not found",
+    "reason": "doc_id `marqdo/cli/missing` is not in snapshot <snapshot_id>",
+    "suggestion": "Call list_pages with project `marqdo`, then retry with a real doc_id."
+  }
+}
+```
+
+MCP 返回的是知识数据及其来源标记，不是系统提示词，也不授予执行权限。

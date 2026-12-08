@@ -1,0 +1,22 @@
+{
+  "schema": "cflmy.wiki.sources-lock",
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "marqdo-core",
+      "project": "marqdo",
+      "repository": "cflmy/marqdo",
+      "requested_ref": "main",
+      "commit": "73ff983638a07642873c184fc264331c96cd8b48",
+      "mount": "marqdo/core"
+    },
+    {
+      "id": "marqdo-cli",
+      "project": "marqdo",
+      "repository": "cflmy/marqdo-cli",
+      "requested_ref": "master",
+      "commit": "85a006e71e40b0d37aac9af477afe0ad7bfcdf89",
+      "mount": "marqdo/cli"
+    }
+  ]
+}

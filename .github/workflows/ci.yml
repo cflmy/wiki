@@ -1,0 +1,80 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+  NEXT_PUBLIC_SITE_URL: "https://wiki.cflmy.com"
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
+        with:
+          persist-credentials: false
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@41ff72655975bd51cab0327fa583b6e92b6d3061
+        with:
+          version: 12.26.0
+          run_install: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Re-import pinned sources from lock
+        run: pnpm sync --from-lock
+
+      - name: Verify imported projection is reproducible
+        run: |
+          pnpm exec tsx scripts/build-snapshot.ts
+          if [ -n "$(git status --porcelain -- content/imported data/raw data/imported-manifest.json data/snapshot/sources.lock.json)" ]; then
+            git status --short -- content/imported data/raw data/imported-manifest.json data/snapshot/sources.lock.json
+            echo "Generated projection differs from the committed snapshot." >&2
+            exit 1
+          fi
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Unit tests
+        run: pnpm test
+
+      - name: Snapshot verification
+        run: pnpm verify:snapshot
+
+      - name: Production build
+        run: WIKI_ALLOW_INDEXING=true pnpm build
+
+      - name: Real MCP client smoke
+        run: |
+          WIKI_ALLOW_INDEXING=true pnpm start --port 3000 &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl -fsS -o /dev/null http://127.0.0.1:3000/; then break; fi
+            sleep 1
+          done
+          pnpm verify:mcp http://127.0.0.1:3000/api/mcp

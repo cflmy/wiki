@@ -1,0 +1,142 @@
+{
+  "schema": "cflmy.wiki.sources",
+  "schema_version": 1,
+  "projects": [
+    {
+      "id": "wiki",
+      "name": "Wiki \u6307\u5357",
+      "description": "CFLMY Wiki \u81ea\u8eab\u7684\u4f7f\u7528\u3001\u6765\u6e90\u3001\u5b89\u5168\u4e0e\u7ef4\u62a4\u8bf4\u660e\u3002",
+      "owner": "wiki-maintainers"
+    },
+    {
+      "id": "marqdo",
+      "name": "Marqdo",
+      "description": "\u4ee5 Markdown \u4e3a\u6e90\u6587\u6863\u7684\u7f16\u7a0b\u8bed\u8a00\u4e0e\u5de5\u5177\u94fe\uff1a\u89c4\u8303\u3001\u67b6\u6784\u3001CLI \u5408\u540c\u4e0e\u53d1\u884c\u653f\u7b56\u3002",
+      "owner": "marqdo-cli"
+    }
+  ],
+  "sources": [
+    {
+      "id": "marqdo-core",
+      "project": "marqdo",
+      "repository": "cflmy/marqdo",
+      "ref": "main",
+      "mount": "marqdo/core",
+      "owner": "marqdo",
+      "default_status": "reference",
+      "max_file_bytes": 1048576,
+      "include": [
+        "README.md",
+        "docs/ARCHITECTURE.md",
+        "docs/DEVELOPMENT.md",
+        "docs/RELEASE-POLICY.md",
+        "docs/REPOSITORY-CONVENTIONS.md",
+        "docs/REPOSITORY-TASKS.md",
+        "docs/adr/README.md",
+        "docs/adr/0001-hierarchical-ecosystem-and-web-domain.md",
+        "docs/adr/0002-application-layer-and-harness-admission.md",
+        "docs/adr/0003-public-projection-and-github-actions.md"
+      ],
+      "exclude": [
+        "**/internal/**",
+        "**/drafts/**"
+      ],
+      "doc_ids": {
+        "README.md": "marqdo/core/readme",
+        "docs/ARCHITECTURE.md": "marqdo/core/architecture",
+        "docs/DEVELOPMENT.md": "marqdo/core/development",
+        "docs/RELEASE-POLICY.md": "marqdo/core/release-policy",
+        "docs/REPOSITORY-CONVENTIONS.md": "marqdo/core/repository-conventions",
+        "docs/REPOSITORY-TASKS.md": "marqdo/core/repository-tasks",
+        "docs/adr/README.md": "marqdo/core/adr/readme",
+        "docs/adr/0001-hierarchical-ecosystem-and-web-domain.md": "marqdo/core/adr/0001-hierarchical-ecosystem",
+        "docs/adr/0002-application-layer-and-harness-admission.md": "marqdo/core/adr/0002-application-layer",
+        "docs/adr/0003-public-projection-and-github-actions.md": "marqdo/core/adr/0003-public-projection"
+      },
+      "statuses": {
+        "docs/ARCHITECTURE.md": "current",
+        "docs/RELEASE-POLICY.md": "current",
+        "docs/REPOSITORY-CONVENTIONS.md": "current",
+        "docs/adr/0001-hierarchical-ecosystem-and-web-domain.md": "current",
+        "docs/adr/0002-application-layer-and-harness-admission.md": "current",
+        "docs/adr/0003-public-projection-and-github-actions.md": "current"
+      }
+    },
+    {
+      "id": "marqdo-cli",
+      "project": "marqdo",
+      "repository": "cflmy/marqdo-cli",
+      "ref": "master",
+      "mount": "marqdo/cli",
+      "owner": "marqdo-cli",
+      "default_status": "reference",
+      "max_file_bytes": 1048576,
+      "include": [
+        "README.md",
+        "COMPATIBILITY.md",
+        "docs/developers/README.md",
+        "docs/developers/quickstart.md",
+        "docs/developers/tools.md",
+        "docs/architecture/CURRENT.md",
+        "docs/architecture/RFC-LANG-0002-unified-semantics.md",
+        "docs/architecture/PROTOCOL_CONVERGENCE_POLICY.md",
+        "docs/releasing.md",
+        "docs/security-gate.md",
+        "docs/STATUS.md",
+        "docs/migration/README.md",
+        "spec/mapping.md",
+        "spec/cli-tool.md",
+        "spec/diagnostics.md",
+        "spec/document-access.md",
+        "spec/protocol-evolution.md",
+        "docs/adr/0006-cli-contract.md",
+        "docs/adr/0013-generic-cli-tool-protocol.md",
+        "docs/adr/0068-single-current-public-contracts.md",
+        "docs/adr/0075-protocol-evolution-stable-core-open-extensions.md",
+        "docs/adr/0076-actionable-diagnostic-contract.md"
+      ],
+      "exclude": [
+        "**/internal/**",
+        "**/drafts/**",
+        "**/history/**"
+      ],
+      "doc_ids": {
+        "README.md": "marqdo/cli/readme",
+        "COMPATIBILITY.md": "marqdo/cli/compatibility",
+        "docs/developers/README.md": "marqdo/cli/developers/readme",
+        "docs/developers/quickstart.md": "marqdo/cli/developers/quickstart",
+        "docs/developers/tools.md": "marqdo/cli/developers/tools",
+        "docs/architecture/CURRENT.md": "marqdo/cli/architecture/current",
+        "docs/architecture/RFC-LANG-0002-unified-semantics.md": "marqdo/cli/architecture/rfc-lang-0002",
+        "docs/architecture/PROTOCOL_CONVERGENCE_POLICY.md": "marqdo/cli/architecture/protocol-convergence",
+        "docs/releasing.md": "marqdo/cli/releasing",
+        "docs/security-gate.md": "marqdo/cli/security-gate",
+        "docs/STATUS.md": "marqdo/cli/status",
+        "docs/migration/README.md": "marqdo/cli/migration",
+        "spec/mapping.md": "marqdo/cli/spec/mapping",
+        "spec/cli-tool.md": "marqdo/cli/spec/cli-tool",
+        "spec/diagnostics.md": "marqdo/cli/spec/diagnostics",
+        "spec/document-access.md": "marqdo/cli/spec/document-access",
+        "spec/protocol-evolution.md": "marqdo/cli/spec/protocol-evolution",
+        "docs/adr/0006-cli-contract.md": "marqdo/cli/adr/0006-cli-contract",
+        "docs/adr/0013-generic-cli-tool-protocol.md": "marqdo/cli/adr/0013-generic-cli-tool-protocol",
+        "docs/adr/0068-single-current-public-contracts.md": "marqdo/cli/adr/0068-single-current-public-contracts",
+        "docs/adr/0075-protocol-evolution-stable-core-open-extensions.md": "marqdo/cli/adr/0075-protocol-evolution",
+        "docs/adr/0076-actionable-diagnostic-contract.md": "marqdo/cli/adr/0076-actionable-diagnostic-contract"
+      },
+      "statuses": {
+        "docs/architecture/CURRENT.md": "current",
+        "docs/architecture/RFC-LANG-0002-unified-semantics.md": "current",
+        "docs/architecture/PROTOCOL_CONVERGENCE_POLICY.md": "current",
+        "spec/mapping.md": "current",
+        "spec/cli-tool.md": "current",
+        "spec/diagnostics.md": "current",
+        "spec/document-access.md": "current",
+        "spec/protocol-evolution.md": "current",
+        "docs/adr/0068-single-current-public-contracts.md": "current",
+        "docs/adr/0075-protocol-evolution-stable-core-open-extensions.md": "current",
+        "docs/adr/0076-actionable-diagnostic-contract.md": "current"
+      }
+    }
+  ]
+}

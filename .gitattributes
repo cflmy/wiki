@@ -1,0 +1,5 @@
+content/imported/** linguist-generated=true -diff
+data/raw/** linguist-generated=true -diff
+data/snapshot/** linguist-generated=true -diff
+data/imported-manifest.json linguist-generated=true -diff
+pnpm-lock.yaml linguist-generated=true

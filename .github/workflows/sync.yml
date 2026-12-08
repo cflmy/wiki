@@ -1,0 +1,71 @@
+name: sync-sources
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-sources
+  cancel-in-progress: false
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+  NEXT_PUBLIC_SITE_URL: "https://wiki.cflmy.com"
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@41ff72655975bd51cab0327fa583b6e92b6d3061
+        with:
+          version: 12.26.0
+          run_install: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Resolve candidate refs and import
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: pnpm sync
+
+      - name: Build snapshot
+        run: pnpm exec tsx scripts/build-snapshot.ts
+
+      - name: Verify
+        run: pnpm verify:snapshot
+
+      - name: Create candidate PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -z "$(git status --porcelain -- content/imported data/raw data/imported-manifest.json data/snapshot/sources.lock.json)" ]; then
+            echo "No source changes."
+            exit 0
+          fi
+          branch="sync/wiki-$(date -u +%Y%m%d%H%M%S)"
+          git config user.name "cflmy-wiki-sync"
+          git config user.email "cflmy-wiki-sync@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add content/imported data/raw data/imported-manifest.json data/snapshot/sources.lock.json
+          git commit -m "chore: sync pinned public knowledge sources"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "chore: sync pinned public knowledge sources" \
+            --body "Automated candidate from \`pnpm sync\`. Review the fixed commits, whitelist, sanitized pages and snapshot before merging. CI may need a re-run because PRs created with GITHUB_TOKEN do not trigger every workflow."
