@@ -96,13 +96,13 @@
 | ID | 场景 | 状态 | 证据 / 下一步 |
 | --- | --- | --- | --- |
 | D01 | 唯一应用 | PASS | 同一 `app/`、`lib/source.ts`、`lib/search.ts`、`lib/mcp.ts`；无平台业务复制 |
-| D02 | 官方设施复用 | UNVERIFIED | Vercel 路径已验证；EdgeOne 首次构建因 Node 22.11 的 `require(ESM)` 失败，已改为 Node 22.21.1 + `--experimental-require-module`，本地 Node 22.21 构建通过；真实 EdgeOne 项目待重跑 |
+| D02 | 官方设施复用 | UNVERIFIED | Vercel 路径已验证；EdgeOne 首次构建因 Node 22.11 的 `require(ESM)` 失败，已改为 Node 22.21.1 + `--experimental-require-module`，本地 Node 22.21 构建通过；另已配置 pnpm public hoist 以满足 OpenNext 插件；真实 EdgeOne 项目待重跑 |
 | D03 | 同源候选 | UNVERIFIED | 两站未部署；本地 `.com`/`.cn` 构建得到同一 snapshot，但尚未形成真实双站部署证据 |
 | D04 | 快照可重复 | PASS | `pnpm verify:snapshot` 显式用 `.cn` origin 重新生成，`snapshot_id` 不变；12 项测试通过 |
 | D05 | 代码独立更新 | UNVERIFIED | 无真实平台部署；构建脚本与知识快照已分离 |
 | D06 | 来源独立 | PASS | 运行时只读本地生成文件，不调用 GitHub；本地回读通过 |
 | D07 | Vercel 直连 | BLOCKED | 无 Vercel 项目/DNS 权限，未验证无第三方反代 |
-| D08 | EdgeOne 直连 | BLOCKED | 无 EdgeOne 项目/DNS 权限；`edgeone.json` 已修正 Node/ESM 构建问题，本地等价构建通过，真实 EdgeOne 构建与绑定待重跑 |
+| D08 | EdgeOne 直连 | BLOCKED | 无 EdgeOne 项目/DNS 权限；`edgeone.json` 已修正 Node/ESM 构建问题并配置 pnpm public hoist，本地等价构建通过，真实 EdgeOne 构建与绑定待重跑 |
 | D09 | 大陆加速 | BLOCKED | 无备案/区域/大陆网络实测 |
 | D10 | 双站 HTML | UNVERIFIED | `.com` 与 `.cn` 本地生产构建 200；真实生产未验证 |
 | D11 | Markdown | UNVERIFIED | 两站本地 `.md` 返回文本且含 doc_id/snapshot；真实生产未验证 |
@@ -150,6 +150,7 @@
   - MCP 初始化、4 工具、检索、读取、来源、未知 ID。
 - 两站本地快照相同：`a8a43034f8c5c6a1dcec2e88726b5ccb0068799daecc33106d9afa1d0a9d27fc`。
 - 本地使用 Node `22.21.1` + `NODE_OPTIONS=--experimental-require-module` 复现 EdgeOne 构建路径，`.com`/`.cn` 构建均通过；这修复了首次 EdgeOne 构建的 `require() of ES Module` 错误。
+- 已按 EdgeOne OpenNext 插件要求配置 `pnpm-workspace.yaml` 的 `publicHoistPattern: ['*']` 和 `.npmrc` 的 `public-hoist-pattern[]=*`，并在本地重新安装/构建验证；需平台重跑确认 `onBuild` hook 通过。
 - 站点品牌资源：`app/favicon.ico`、`public/brand/logo-black.svg`、`public/brand/logo-white.svg`；深色/浅色切换已编译进 CSS。
 - 这仍不是 D07/D08/D09/D17 等真实生产验收。
 

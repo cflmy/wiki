@@ -5,6 +5,7 @@
 - Node.js `>=22 <25`
 - pnpm `12.26.0`（`corepack enable` 后由 `packageManager` 固定）
 - 单一 `pnpm-lock.yaml`
+- pnpm 12 设置（含 EdgeOne 需要的 `publicHoistPattern`）位于 `pnpm-workspace.yaml`
 
 ## 站点环境
 
