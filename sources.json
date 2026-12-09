@@ -13,6 +13,12 @@
       "name": "Marqdo",
       "description": "\u4ee5 Markdown \u4e3a\u6e90\u6587\u6863\u7684\u7f16\u7a0b\u8bed\u8a00\u4e0e\u5de5\u5177\u94fe\uff1a\u89c4\u8303\u3001\u67b6\u6784\u3001CLI \u5408\u540c\u4e0e\u53d1\u884c\u653f\u7b56\u3002",
       "owner": "marqdo-cli"
+    },
+    {
+      "id": "mqdh",
+      "name": "MQDH",
+      "description": "Marqdo Harness\uff08MQDH\uff09\u7684\u6587\u6863\u5165\u53e3\uff1a\u72ec\u7acb\u67b6\u6784\u3001\u80fd\u529b\u4e0e\u63d2\u4ef6\u96c6\u6210\u3001\u77e5\u8bc6\u83b7\u53d6\u4e0e\u53d1\u884c\u8bf4\u660e\u3002",
+      "owner": "wiki-maintainers"
     }
   ],
   "sources": [

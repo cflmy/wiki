@@ -19,3 +19,5 @@ Marqdo 在 Markdown 中组织知识和可调用函数。公开文档提供入门
 - [中文指南目录](guide/index.mq.md)包含 Lint、协议、MQDH 和发行手册。
 
 责任仓的规范、架构决策和发行政策随 Wiki 快照投影，可从本项目的 LLMS 索引读取对应的单篇 Markdown。
+
+> !important owner 为 cflmy的文档为人类开发者手动撰写的，视作最高的文档权威，修改时必须请求允许，未得到授权禁止私自更改。

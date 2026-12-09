@@ -39,4 +39,6 @@ CLI 本身独立发行。Std 和 Tool 从实际需要选择 CLI，Ext 按需使�
 
 公开源码由冻结的内部源码投影到根、CLI、Std、Tool、Ext 和 App 六个公共仓。用各仓 `SOURCE_MAP.json` 核对源组件、源树和投影树，再使用公开 SHA 核对 GitHub Actions 检出和 Release。Gitee 镜像复制已核验的公开字节。组件的独立发行与根接受是不同记录，根只推荐完成范围化验收的组合。
 
-本导读以固定公开提交中的 [根架构](https://github.com/cflmy/marqdo/blob/73ff983638a07642873c184fc264331c96cd8b48/docs/ARCHITECTURE.md)、[公共投影 ADR](https://github.com/cflmy/marqdo/blob/73ff983638a07642873c184fc264331c96cd8b48/docs/adr/0003-public-projection-and-github-actions.md)以及 [CLI 当前架构](https://github.com/cflmy/marqdo-cli/blob/85a006e71e40b0d37aac9af477afe0ad7bfcdf89/docs/architecture/CURRENT.md)为依据。公开协议设计看 [ADR-0075](https://github.com/cflmy/marqdo-cli/blob/85a006e71e40b0d37aac9af477afe0ad7bfcdf89/docs/adr/0075-protocol-evolution-stable-core-open-extensions.md)，可操作诊断看 [ADR-0076](https://github.com/cflmy/marqdo-cli/blob/85a006e71e40b0d37aac9af477afe0ad7bfcdf89/docs/adr/0076-actionable-diagnostic-contract.md)。CLI `3.1.1-beta.1` 的平台和下游状态需各自看发行或验收证据。
+公开协议按稳定身份校验唯一的现行合同，通过命名能力扩展。长期决策见 [ADR-0077](https://github.com/cflmy/marqdo-cli/blob/97fc603da8cb0fa4bd62a161ba7e869331c89102/docs/adr/0077-versionless-public-protocol.md)，集成与迁移见[协议与诊断](protocols.mq.md)。
+
+其余架构背景见固定公开提交中的[根架构](https://github.com/cflmy/marqdo/blob/73ff983638a07642873c184fc264331c96cd8b48/docs/ARCHITECTURE.md)、[公共投影 ADR](https://github.com/cflmy/marqdo/blob/73ff983638a07642873c184fc264331c96cd8b48/docs/adr/0003-public-projection-and-github-actions.md)和 [CLI 架构](https://github.com/cflmy/marqdo-cli/blob/97fc603da8cb0fa4bd62a161ba7e869331c89102/docs/architecture/CURRENT.md)。

@@ -1,8 +1,8 @@
 {
   "schema": "cflmy.wiki.snapshot",
   "schema_version": 1,
-  "snapshot_id": "141f3bc3f0d1c44be150466e5fc140b86ff944aabdefd68cf7f6592b9638a36c",
-  "generated_at": "2026-12-08T12:01:22.917Z",
+  "snapshot_id": "4bd9e471273c575134be29ab87995f18425d8801bb8009590be359098baa3dc6",
+  "generated_at": "2026-12-09T01:41:17.808Z",
   "generator": "scripts/build-snapshot.ts",
   "projects": [
     {
@@ -17,7 +17,14 @@
       "name": "Marqdo",
       "description": "以 Markdown 为源文档的编程语言与工具链：规范、架构、CLI 合同与发行政策。",
       "owner": "marqdo-cli",
-      "docs": 42
+      "docs": 44
+    },
+    {
+      "id": "mqdh",
+      "name": "MQDH",
+      "description": "Marqdo Harness（MQDH）的文档入口：独立架构、能力与插件集成、知识获取与发行说明。",
+      "owner": "wiki-maintainers",
+      "docs": 2
     }
   ],
   "sources": [
@@ -56,7 +63,7 @@
         "repository": "cflmy/wiki",
         "commit": "local",
         "path": "content/local/marqdo/index.mq.md",
-        "sha256": "df76af594817d72af240a68df29cd9fd7ca9ed129089377f0bbfef4182a47564",
+        "sha256": "45b8ec34a4c8b7ce78b182eca64ece6c1fdd2b50eeb0c5a0ee464e4eba0220d1",
         "url": null,
         "extension": "mq.md"
       }
@@ -782,7 +789,7 @@
         "repository": "cflmy/wiki",
         "commit": "local",
         "path": "content/local/marqdo/guide/index.mq.md",
-        "sha256": "98bcae5d4ea4dc512fc8ed2b550d156d2e20b9c18fc0cefa592b6d8f13f9f165",
+        "sha256": "1267559948b6dbded2135fda285f61a0af0174705d3e7e2cbdf580092f4a8c90",
         "url": null,
         "extension": "mq.md"
       }
@@ -804,7 +811,29 @@
         "repository": "cflmy/wiki",
         "commit": "local",
         "path": "content/local/marqdo/guide/architecture.mq.md",
-        "sha256": "3f2995a25cbc8f62541a452fd07e756e718c10e13029bcb34b7fe59569f363aa",
+        "sha256": "1b1f62e371bcb936dafa14ffd77e7a8b6e9e596341161304322d6f9039966896",
+        "url": null,
+        "extension": "mq.md"
+      }
+    },
+    {
+      "doc_id": "marqdo/guide/development-require",
+      "project": "marqdo",
+      "title": "Marqdo 智能体开发需求",
+      "description": "人类维护的智能体开发指导性需求，规定开发原则、权限、架构与交付要求，禁止无授权修改",
+      "status": "reference",
+      "owner": "cflmy",
+      "url": "/docs/marqdo/guide/development-require",
+      "markdown_url": "/docs/marqdo/guide/development-require.md",
+      "raw_url": "/raw/marqdo/guide/development-require.mq.md",
+      "canonical_url": "https://wiki.cflmy.com/docs/marqdo/guide/development-require",
+      "content_path": "content/local/marqdo/guide/development-require.mq.md",
+      "raw_file": "data/raw/marqdo/guide/development-require.mq.md",
+      "source": {
+        "repository": "cflmy/wiki",
+        "commit": "local",
+        "path": "content/local/marqdo/guide/development-require.mq.md",
+        "sha256": "e7d8943a6ce7f0016ce09559f8ee76cb333a89424d33849f166c54d175b0afb0",
         "url": null,
         "extension": "mq.md"
       }
@@ -826,7 +855,7 @@
         "repository": "cflmy/wiki",
         "commit": "local",
         "path": "content/local/marqdo/guide/lint.mq.md",
-        "sha256": "b0822b1e80b4d180e069a8d12f8cd1935927dd03d3c119f542a24a12f884bf9c",
+        "sha256": "658f207ec750bab95ab51a90710ad360ca245ce348d57429b562ac2adfb210bd",
         "url": null,
         "extension": "mq.md"
       }
@@ -857,7 +886,7 @@
       "doc_id": "marqdo/guide/protocols",
       "project": "marqdo",
       "title": "Marqdo 公共协议与可操作诊断",
-      "description": "为工具作者说明 Analysis、Observation、环境能力、CLI Tool 兼容性和错误恢复。",
+      "description": "解读 Marqdo 的无版本号长期协议、命名能力、Tool 迁移与可操作诊断。",
       "status": "reference",
       "owner": "wiki-maintainers",
       "url": "/docs/marqdo/guide/protocols",
@@ -870,7 +899,7 @@
         "repository": "cflmy/wiki",
         "commit": "local",
         "path": "content/local/marqdo/guide/protocols.mq.md",
-        "sha256": "cf772e49c0c7676841b2480fb3ba5fdaaa9162624385562391f02da309465ac2",
+        "sha256": "dac9c55c23df76206068bd49e6fc3014888834a73e84c159aae8aea47285a4d1",
         "url": null,
         "extension": "mq.md"
       }
@@ -920,6 +949,28 @@
       }
     },
     {
+      "doc_id": "marqdo/guide/release-require",
+      "project": "marqdo",
+      "title": "Marqdo 发行需求",
+      "description": "人类撰写的发行需求，视作最高指导性需求，由人工维护并禁止无授权修改",
+      "status": "reference",
+      "owner": "cflmy",
+      "url": "/docs/marqdo/guide/release-require",
+      "markdown_url": "/docs/marqdo/guide/release-require.md",
+      "raw_url": "/raw/marqdo/guide/release-require.mq.md",
+      "canonical_url": "https://wiki.cflmy.com/docs/marqdo/guide/release-require",
+      "content_path": "content/local/marqdo/guide/release-require.mq.md",
+      "raw_file": "data/raw/marqdo/guide/release-require.mq.md",
+      "source": {
+        "repository": "cflmy/wiki",
+        "commit": "local",
+        "path": "content/local/marqdo/guide/release-require.mq.md",
+        "sha256": "ea054368b7dddf14235f2bef5820e519c458576f8017bf24219660df92effc1c",
+        "url": null,
+        "extension": "mq.md"
+      }
+    },
+    {
       "doc_id": "marqdo/guide/syntax",
       "project": "marqdo",
       "title": "Marqdo 语法与文档编写",
@@ -958,7 +1009,51 @@
         "repository": "cflmy/wiki",
         "commit": "local",
         "path": "content/local/marqdo/guide/tools-and-extensions.mq.md",
-        "sha256": "c7117209e9c7777a8c2f6f0a991de8474bcecbfc302cce94e683cab21b9d2137",
+        "sha256": "d5ec81231b36f035da1d633329b073670dd805fbf509e5e616bf8243f71b55b0",
+        "url": null,
+        "extension": "mq.md"
+      }
+    },
+    {
+      "doc_id": "mqdh",
+      "project": "mqdh",
+      "title": "MQDH",
+      "description": "Marqdo Harness（MQDH）的文档入口，涵盖独立架构设计、能力与插件集成、知识获取及发行说明。",
+      "status": "reference",
+      "owner": "wiki-maintainers",
+      "url": "/docs/mqdh",
+      "markdown_url": "/docs/mqdh.md",
+      "raw_url": "/raw/mqdh.mq.md",
+      "canonical_url": "https://wiki.cflmy.com/docs/mqdh",
+      "content_path": "content/local/mqdh/index.mq.md",
+      "raw_file": "data/raw/mqdh.mq.md",
+      "source": {
+        "repository": "cflmy/wiki",
+        "commit": "local",
+        "path": "content/local/mqdh/index.mq.md",
+        "sha256": "d98c3bbd9af72acedd810ad45fdef6b1fe9b2514703282e4ee1ad417754dbbdb",
+        "url": null,
+        "extension": "mq.md"
+      }
+    },
+    {
+      "doc_id": "why-mqdh",
+      "project": "mqdh",
+      "title": "为什么 MQDH 需要独立存在？",
+      "description": "探讨智能体控制平面与外部能力生态的解耦边界，阐明 MQDH 为何基于 DSH 独立发行而非仅作为插件集合存在。",
+      "status": "reference",
+      "owner": "wiki-maintainers",
+      "url": "/docs/mqdh/guide/why-mqdh",
+      "markdown_url": "/docs/mqdh/guide/why-mqdh.md",
+      "raw_url": "/raw/why-mqdh.mq.md",
+      "canonical_url": "https://wiki.cflmy.com/docs/mqdh/guide/why-mqdh",
+      "content_path": "content/local/mqdh/guide/why-mqdh.mq.md",
+      "raw_file": "data/raw/why-mqdh.mq.md",
+      "source": {
+        "repository": "cflmy/wiki",
+        "commit": "local",
+        "path": "content/local/mqdh/guide/why-mqdh.mq.md",
+        "sha256": "cddea6ee410328335b296878884efabf5fa420df2d2201b37a7907b4a74c6865",
         "url": null,
         "extension": "mq.md"
       }
