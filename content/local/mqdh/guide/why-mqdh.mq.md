@@ -1,6 +1,10 @@
 ---
 title: 为什么 MQDH 需要独立存在？
 description: 探讨智能体控制平面与外部能力生态的解耦边界，阐明 MQDH 为何基于 DSH 独立发行而非仅作为插件集合存在。
+doc_id: why-mqdh
+project: mqdh
+status: reference
+owner: wiki-maintainers
 ---
 
 # 为什么 MQDH 需要独立存在？
