@@ -3,12 +3,12 @@ title: 探索方向：以 Marqdo 作为可进化智能体（RSI）的外部知�
 description: 探讨递归自我改进（RSI）的两条演进路径，分析为何“稳定控制平面 + 可验证知识编译外层”可能成为一条可审计的探索方向，以及当前尚未解决的工程与理论边界。
 doc_id: rsi-exploration
 project: marqdo
-status: draft
+status: experimental
 owner: wiki-maintainers
 ---
 # @knowledge 探索方向：以 Marqdo 作为可进化智能体（RSI）的外部知识载体
 
-> **声明**：本文档是一份面向未来演进的架构探索与方向备忘（`status: draft`），旨在为后续智能体与工作台的开发提供一条潜在的演进路径，而非对已完全落地能力的宣告。
+> **声明**：本文档是一份面向未来演进的架构探索与方向备忘（`status: experimental`），旨在为后续智能体与工作台的开发提供一条潜在的演进路径，而非对已完全落地能力的宣告。
 
 ## @knowledge 一、问题的背景：智能体自我演进的两条路径
 

@@ -1,8 +1,8 @@
 {
   "schema": "cflmy.wiki.snapshot",
   "schema_version": 1,
-  "snapshot_id": "4bd9e471273c575134be29ab87995f18425d8801bb8009590be359098baa3dc6",
-  "generated_at": "2026-12-09T01:41:17.808Z",
+  "snapshot_id": "1d5232685bc90ed09c9f838858389e9afc0d6bdea35868579a3d6bc6133f3a17",
+  "generated_at": "2026-12-09T03:30:47.397Z",
   "generator": "scripts/build-snapshot.ts",
   "projects": [
     {
@@ -17,7 +17,7 @@
       "name": "Marqdo",
       "description": "以 Markdown 为源文档的编程语言与工具链：规范、架构、CLI 合同与发行政策。",
       "owner": "marqdo-cli",
-      "docs": 44
+      "docs": 46
     },
     {
       "id": "mqdh",
@@ -46,6 +46,28 @@
     }
   ],
   "docs": [
+    {
+      "doc_id": "knowledge-compilation",
+      "project": "marqdo",
+      "title": "知识编译：Marqdo 的核心主线",
+      "description": "重新理解 Marqdo 生态——将面向人类的自然文档，转化为机器能够精确理解、寻址、检索、验证、执行和复用的知识制品。",
+      "status": "reference",
+      "owner": "wiki-maintainers",
+      "url": "/docs/marqdo/guide/knowledge-compilation",
+      "markdown_url": "/docs/marqdo/guide/knowledge-compilation.md",
+      "raw_url": "/raw/knowledge-compilation.mq.md",
+      "canonical_url": "https://wiki.cflmy.com/docs/marqdo/guide/knowledge-compilation",
+      "content_path": "content/local/marqdo/guide/knowledge-compilation.mq.md",
+      "raw_file": "data/raw/knowledge-compilation.mq.md",
+      "source": {
+        "repository": "cflmy/wiki",
+        "commit": "local",
+        "path": "content/local/marqdo/guide/knowledge-compilation.mq.md",
+        "sha256": "6e463f6320513fe1a4cdffc1d7f25fd4164dd74b48044f00f8df174e4904acd5",
+        "url": null,
+        "extension": "mq.md"
+      }
+    },
     {
       "doc_id": "marqdo",
       "project": "marqdo",
@@ -1032,6 +1054,28 @@
         "commit": "local",
         "path": "content/local/mqdh/index.mq.md",
         "sha256": "d98c3bbd9af72acedd810ad45fdef6b1fe9b2514703282e4ee1ad417754dbbdb",
+        "url": null,
+        "extension": "mq.md"
+      }
+    },
+    {
+      "doc_id": "rsi-exploration",
+      "project": "marqdo",
+      "title": "探索方向：以 Marqdo 作为可进化智能体（RSI）的外部知识载体",
+      "description": "探讨递归自我改进（RSI）的两条演进路径，分析为何“稳定控制平面 + 可验证知识编译外层”可能成为一条可审计的探索方向，以及当前尚未解决的工程与理论边界。",
+      "status": "experimental",
+      "owner": "wiki-maintainers",
+      "url": "/docs/marqdo/guide/rsi-exploration",
+      "markdown_url": "/docs/marqdo/guide/rsi-exploration.md",
+      "raw_url": "/raw/rsi-exploration.mq.md",
+      "canonical_url": "https://wiki.cflmy.com/docs/marqdo/guide/rsi-exploration",
+      "content_path": "content/local/marqdo/guide/rsi-exploration.mq.md",
+      "raw_file": "data/raw/rsi-exploration.mq.md",
+      "source": {
+        "repository": "cflmy/wiki",
+        "commit": "local",
+        "path": "content/local/marqdo/guide/rsi-exploration.mq.md",
+        "sha256": "b5d45d1c0e80e84f202a7bebe161e3bfe11bfcb2feb18c8c6dcb4d576d6b3a7b",
         "url": null,
         "extension": "mq.md"
       }
