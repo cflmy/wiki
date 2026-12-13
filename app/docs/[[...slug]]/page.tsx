@@ -11,6 +11,7 @@ import {
 } from 'fumadocs-ui/layouts/docs/page';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { getMDXComponents } from '@/components/mdx';
+import { MarqdoAudienceLinks } from '@/components/marqdo-audience-links';
 import { StatusBadge } from '@/components/status-badge';
 import { getDocByDocId, getSnapshotId } from '@/lib/snapshot';
 import { source } from '@/lib/source';
@@ -65,6 +66,7 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
           <a href={`${projectUrl}/llms-full.txt`}>项目全文</a>
         </nav>
       )}
+      {(page.url === docsRoute || page.url === `${docsRoute}/marqdo`) && <MarqdoAudienceLinks />}
       <DocsBody>
         <MDX
           components={getMDXComponents({

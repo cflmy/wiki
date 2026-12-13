@@ -1,0 +1,6 @@
+{
+  "title": "开发者文档",
+  "pagesIndex": "index.mq",
+  "defaultOpen": true,
+  "pages": ["contributing.mq", "protocols.mq"]
+}

@@ -118,7 +118,7 @@ function localCommit(): string {
   );
 }
 
-async function loadLocalDocs(): Promise<SnapshotDoc[]> {
+async function loadLocalDocs(write: boolean): Promise<SnapshotDoc[]> {
   const files = await walk(LOCAL_DIR);
   const commit = localCommit();
   const docs: SnapshotDoc[] = [];
@@ -148,8 +148,10 @@ async function loadLocalDocs(): Promise<SnapshotDoc[]> {
     const extension = localRawExtension(file);
     const relative = path.relative(ROOT, file).split(path.sep).join('/');
     const rawFile = path.join(ROOT, 'data/raw', `${docId}.${extension}`);
-    await fs.mkdir(path.dirname(rawFile), { recursive: true });
-    await fs.writeFile(rawFile, bytes);
+    if (write) {
+      await fs.mkdir(path.dirname(rawFile), { recursive: true });
+      await fs.writeFile(rawFile, bytes);
+    }
     docs.push({
       doc_id: docId,
       project: String(data.project),
@@ -190,9 +192,10 @@ async function loadImportedDocs(): Promise<ImportedDoc[]> {
 }
 
 export async function buildSnapshot(options: { write?: boolean } = {}): Promise<Snapshot> {
+  const write = options.write !== false;
   const config = await loadSourcesConfig();
   const [localDocs, importedDocs, lock] = await Promise.all([
-    loadLocalDocs(),
+    loadLocalDocs(write),
     loadImportedDocs(),
     loadLock(),
   ]);
@@ -309,7 +312,7 @@ export async function buildSnapshot(options: { write?: boolean } = {}): Promise<
     visibility: { default_statuses: [...defaultVisibleStatuses] },
   };
 
-  if (options.write !== false) {
+  if (write) {
     const rawEmbeddedPath = path.join(ROOT, 'data/snapshot/raw-embedded.json');
     assertInside(ROOT, manifestPath);
     assertInside(ROOT, rawEmbeddedPath);

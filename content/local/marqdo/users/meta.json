@@ -1,0 +1,6 @@
+{
+  "title": "使用者文档",
+  "pagesIndex": "index.mq",
+  "defaultOpen": true,
+  "pages": ["quickstart.mq", "agent-workflow.mq", "knowledge.mq"]
+}

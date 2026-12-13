@@ -10,7 +10,7 @@ export function baseOptions(): BaseLayoutProps {
     },
     githubUrl: `https://github.com/${gitConfig.user}/${gitConfig.repo}`,
     links: [
-      { text: '文档', url: '/docs' },
+      { text: 'Marqdo 文档', url: '/docs/marqdo' },
       { text: '搜索', url: '/search' },
       { text: 'MCP', url: '/docs/wiki/mcp' },
       { text: '知识清单', url: '/knowledge/manifest.json' },

@@ -1,0 +1,6 @@
+{
+  "title": "Marqdo",
+  "pagesIndex": "index.mq",
+  "defaultOpen": true,
+  "pages": ["users", "developers", "---参考资料---", "guide", "core", "cli", "..."]
+}

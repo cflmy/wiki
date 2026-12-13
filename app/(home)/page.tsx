@@ -1,36 +1,35 @@
-import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { ArrowRight, BookOpen, Braces, FileJson, Search, ShieldCheck, Waypoints } from 'lucide-react';
-import { getProjects, getSnapshotId, getDocs } from '@/lib/snapshot';
-import { absoluteUrl, appDescription, appName } from '@/lib/shared';
+import { ArrowRight, Braces, FileJson, Search, ShieldCheck } from 'lucide-react';
+import { getProjects, getSnapshotId } from '@/lib/snapshot';
+import { absoluteUrl, appName } from '@/lib/shared';
+import { MarqdoAudienceLinks } from '@/components/marqdo-audience-links';
 import { SiteSwitch } from '@/components/site-switch';
 
 export default function HomePage() {
   const projects = getProjects();
-  const docs = getDocs();
   const snapshot = getSnapshotId();
-  const current = docs.filter((doc) => doc.status === 'current').length;
 
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-12 px-6 py-14 md:py-20">
       <link rel="describedby" href={absoluteUrl('/llms.txt')} />
       <section className="flex flex-col gap-5">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-fd-muted-foreground">
-          CFLMY public knowledge infrastructure
+          {appName}
         </p>
         <h1 className="max-w-3xl text-4xl font-semibold tracking-tight md:text-5xl">
-          {appName}
+          Marqdo 文档
         </h1>
         <p className="max-w-2xl text-lg leading-relaxed text-fd-muted-foreground">
-          {appDescription}
+          用 Markdown 编写可检索的知识与可调用的程序，查阅语言、工具链和生态组件的公开资料。
         </p>
+        <MarqdoAudienceLinks />
         <div className="flex flex-wrap gap-3">
           <Link
-            href="/docs"
-            className="inline-flex items-center gap-2 rounded-lg bg-fd-primary px-4 py-2 text-sm font-medium text-fd-primary-foreground transition-opacity hover:opacity-90"
+            href="/search"
+            className="inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium transition-colors hover:bg-fd-accent"
           >
-            <BookOpen className="size-4" />
-            浏览文档
+            <Search className="size-4" />
+            搜索文档
           </Link>
           <Link
             href="/docs/wiki/mcp"
@@ -50,20 +49,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <Stat label="知识项目" value={String(projects.length)} icon={<Waypoints className="size-4" />} />
-        <Stat label="已发布文档" value={String(docs.length)} icon={<BookOpen className="size-4" />} />
-        <Stat label="现行文档" value={String(current)} icon={<ShieldCheck className="size-4" />} />
-      </section>
-
       <section className="flex flex-col gap-4">
         <div className="flex items-end justify-between gap-4">
-          <div>
-            <h2 className="text-xl font-semibold">项目</h2>
-            <p className="mt-1 text-sm text-fd-muted-foreground">
-              只展示已接入真实公开来源的项目；未批准的项目不会出现空壳入口。
-            </p>
-          </div>
+          <h2 className="text-xl font-semibold">项目与站点说明</h2>
           <Link href="/docs" className="text-sm font-medium underline underline-offset-4">
             全部文档
           </Link>
@@ -124,25 +112,5 @@ export default function HomePage() {
         </div>
       </section>
     </main>
-  );
-}
-
-function Stat({
-  label,
-  value,
-  icon,
-}: {
-  label: string;
-  value: string;
-  icon: ReactNode;
-}) {
-  return (
-    <div className="rounded-xl border p-4">
-      <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-fd-muted-foreground">
-        {icon}
-        {label}
-      </div>
-      <p className="mt-2 text-3xl font-semibold tabular-nums">{value}</p>
-    </div>
   );
 }

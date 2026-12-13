@@ -1,8 +1,8 @@
 {
   "schema": "cflmy.wiki.snapshot",
   "schema_version": 1,
-  "snapshot_id": "1d5232685bc90ed09c9f838858389e9afc0d6bdea35868579a3d6bc6133f3a17",
-  "generated_at": "2026-12-09T03:30:47.397Z",
+  "snapshot_id": "6109fe811fe9990003cd63a9091b47acb5e1446ec98eb1acecc64f6585c738c3",
+  "generated_at": "2026-12-13T14:49:21.923Z",
   "generator": "scripts/build-snapshot.ts",
   "projects": [
     {
@@ -17,14 +17,14 @@
       "name": "Marqdo",
       "description": "以 Markdown 为源文档的编程语言与工具链：规范、架构、CLI 合同与发行政策。",
       "owner": "marqdo-cli",
-      "docs": 46
+      "docs": 55
     },
     {
       "id": "mqdh",
       "name": "MQDH",
       "description": "Marqdo Harness（MQDH）的文档入口：独立架构、能力与插件集成、知识获取与发行说明。",
       "owner": "wiki-maintainers",
-      "docs": 2
+      "docs": 3
     }
   ],
   "sources": [
@@ -47,6 +47,28 @@
   ],
   "docs": [
     {
+      "doc_id": "independent-and-open-for-mqdh",
+      "project": "mqdh",
+      "title": "独立与开放：MQDH 的双路线发展",
+      "description": "阐述 MQDH 独立产品与 DSH 开放插件并行发展的设计理念，以及如何通过能力复用促进架构收敛与生态开放。",
+      "status": "reference",
+      "owner": "wiki-maintainers",
+      "url": "/docs/mqdh/guide/independent-and-open-for-mqdh",
+      "markdown_url": "/docs/mqdh/guide/independent-and-open-for-mqdh.md",
+      "raw_url": "/raw/independent-and-open-for-mqdh.mq.md",
+      "canonical_url": "https://wiki.cflmy.com/docs/mqdh/guide/independent-and-open-for-mqdh",
+      "content_path": "content/local/mqdh/guide/independent-and-open-for-mqdh.mq.md",
+      "raw_file": "data/raw/independent-and-open-for-mqdh.mq.md",
+      "source": {
+        "repository": "cflmy/wiki",
+        "commit": "local",
+        "path": "content/local/mqdh/guide/independent-and-open-for-mqdh.mq.md",
+        "sha256": "32f68a8dbab99a4189fd796fcfa662a84210fd98a963493237d512fab5e86d8b",
+        "url": null,
+        "extension": "mq.md"
+      }
+    },
+    {
       "doc_id": "knowledge-compilation",
       "project": "marqdo",
       "title": "知识编译：Marqdo 的核心主线",
@@ -64,6 +86,28 @@
         "commit": "local",
         "path": "content/local/marqdo/guide/knowledge-compilation.mq.md",
         "sha256": "6e463f6320513fe1a4cdffc1d7f25fd4164dd74b48044f00f8df174e4904acd5",
+        "url": null,
+        "extension": "mq.md"
+      }
+    },
+    {
+      "doc_id": "knowledge-practice",
+      "project": "marqdo",
+      "title": "Marqdo 知识编译与实践指南",
+      "description": "面向人类与智能体的知识组织、编译、检索、执行和复用实践。",
+      "status": "reference",
+      "owner": "wiki-maintainers",
+      "url": "/docs/marqdo/guide/knowledge-practice",
+      "markdown_url": "/docs/marqdo/guide/knowledge-practice.md",
+      "raw_url": "/raw/knowledge-practice.mq.md",
+      "canonical_url": "https://wiki.cflmy.com/docs/marqdo/guide/knowledge-practice",
+      "content_path": "content/local/marqdo/guide/knowledge-practice.mq.md",
+      "raw_file": "data/raw/knowledge-practice.mq.md",
+      "source": {
+        "repository": "cflmy/wiki",
+        "commit": "local",
+        "path": "content/local/marqdo/guide/knowledge-practice.mq.md",
+        "sha256": "fe31dbe58e6f7d386a6692512d9424f1c060d83d0100c2e9b82240be7ce290cc",
         "url": null,
         "extension": "mq.md"
       }
@@ -795,6 +839,72 @@
       }
     },
     {
+      "doc_id": "marqdo/developers",
+      "project": "marqdo",
+      "title": "Marqdo 开发者文档",
+      "description": "为 Marqdo 本体与生态贡献者提供责任仓、开发验证、公开合同和发行资料的入口。",
+      "status": "current",
+      "owner": "wiki-maintainers",
+      "url": "/docs/marqdo/developers",
+      "markdown_url": "/docs/marqdo/developers.md",
+      "raw_url": "/raw/marqdo/developers.mq.md",
+      "canonical_url": "https://wiki.cflmy.com/docs/marqdo/developers",
+      "content_path": "content/local/marqdo/developers/index.mq.md",
+      "raw_file": "data/raw/marqdo/developers.mq.md",
+      "source": {
+        "repository": "cflmy/wiki",
+        "commit": "local",
+        "path": "content/local/marqdo/developers/index.mq.md",
+        "sha256": "1811a744dba72491e4347045fc3e301932da44fb5f83dd4af6cf5e22b8dc0f57",
+        "url": null,
+        "extension": "mq.md"
+      }
+    },
+    {
+      "doc_id": "marqdo/developers/contributing",
+      "project": "marqdo",
+      "title": "定位责任仓并验证变更",
+      "description": "选择正确的责任仓，使用知识索引找到合同、实现与测试，并按候选和平台记录证据。",
+      "status": "current",
+      "owner": "wiki-maintainers",
+      "url": "/docs/marqdo/developers/contributing",
+      "markdown_url": "/docs/marqdo/developers/contributing.md",
+      "raw_url": "/raw/marqdo/developers/contributing.mq.md",
+      "canonical_url": "https://wiki.cflmy.com/docs/marqdo/developers/contributing",
+      "content_path": "content/local/marqdo/developers/contributing.mq.md",
+      "raw_file": "data/raw/marqdo/developers/contributing.mq.md",
+      "source": {
+        "repository": "cflmy/wiki",
+        "commit": "local",
+        "path": "content/local/marqdo/developers/contributing.mq.md",
+        "sha256": "11570b81a16cb73d86732b5507031c5b417f0cbe0d1e8889bab514a6fa76f756",
+        "url": null,
+        "extension": "mq.md"
+      }
+    },
+    {
+      "doc_id": "marqdo/developers/protocols",
+      "project": "marqdo",
+      "title": "维护公开协议和工具集成",
+      "description": "从稳定协议身份和命名能力定位权威合同，并验证真实消费者及失败路径。",
+      "status": "current",
+      "owner": "wiki-maintainers",
+      "url": "/docs/marqdo/developers/protocols",
+      "markdown_url": "/docs/marqdo/developers/protocols.md",
+      "raw_url": "/raw/marqdo/developers/protocols.mq.md",
+      "canonical_url": "https://wiki.cflmy.com/docs/marqdo/developers/protocols",
+      "content_path": "content/local/marqdo/developers/protocols.mq.md",
+      "raw_file": "data/raw/marqdo/developers/protocols.mq.md",
+      "source": {
+        "repository": "cflmy/wiki",
+        "commit": "local",
+        "path": "content/local/marqdo/developers/protocols.mq.md",
+        "sha256": "8d95b13ed43eda03f057281b43355f9cb6b6915b05dc3a681520ffef7f89e3c0",
+        "url": null,
+        "extension": "mq.md"
+      }
+    },
+    {
       "doc_id": "marqdo/guide",
       "project": "marqdo",
       "title": "Marqdo 文档导航",
@@ -855,7 +965,7 @@
         "repository": "cflmy/wiki",
         "commit": "local",
         "path": "content/local/marqdo/guide/development-require.mq.md",
-        "sha256": "e7d8943a6ce7f0016ce09559f8ee76cb333a89424d33849f166c54d175b0afb0",
+        "sha256": "c9c2e6b4c752aa7d759c402f3f77db783c67e11b5896f43b8da3f7b0c400c079",
         "url": null,
         "extension": "mq.md"
       }
@@ -1037,6 +1147,94 @@
       }
     },
     {
+      "doc_id": "marqdo/users",
+      "project": "marqdo",
+      "title": "Marqdo 使用者文档",
+      "description": "编写并验证 Marqdo 项目，用知识编译支持人和智能体查阅、修改与验收。",
+      "status": "current",
+      "owner": "wiki-maintainers",
+      "url": "/docs/marqdo/users",
+      "markdown_url": "/docs/marqdo/users.md",
+      "raw_url": "/raw/marqdo/users.mq.md",
+      "canonical_url": "https://wiki.cflmy.com/docs/marqdo/users",
+      "content_path": "content/local/marqdo/users/index.mq.md",
+      "raw_file": "data/raw/marqdo/users.mq.md",
+      "source": {
+        "repository": "cflmy/wiki",
+        "commit": "local",
+        "path": "content/local/marqdo/users/index.mq.md",
+        "sha256": "6903f62630f17b851c0283bd9707d6075fbb4e59bb6ac250f9d251e66cc0c7c9",
+        "url": null,
+        "extension": "mq.md"
+      }
+    },
+    {
+      "doc_id": "marqdo/users/agent-workflow",
+      "project": "marqdo",
+      "title": "智能体开发流程",
+      "description": "从约束、知识查询和源码复核开始，按最小改动与可复现验收推进 Marqdo 项目任务。",
+      "status": "current",
+      "owner": "wiki-maintainers",
+      "url": "/docs/marqdo/users/agent-workflow",
+      "markdown_url": "/docs/marqdo/users/agent-workflow.md",
+      "raw_url": "/raw/marqdo/users/agent-workflow.mq.md",
+      "canonical_url": "https://wiki.cflmy.com/docs/marqdo/users/agent-workflow",
+      "content_path": "content/local/marqdo/users/agent-workflow.mq.md",
+      "raw_file": "data/raw/marqdo/users/agent-workflow.mq.md",
+      "source": {
+        "repository": "cflmy/wiki",
+        "commit": "local",
+        "path": "content/local/marqdo/users/agent-workflow.mq.md",
+        "sha256": "a303e4b39fd6052f709d3856ce0cb145f494a7bee1ecda5114812ac2552c2971",
+        "url": null,
+        "extension": "mq.md"
+      }
+    },
+    {
+      "doc_id": "marqdo/users/knowledge",
+      "project": "marqdo",
+      "title": "编译、检索与核对项目知识",
+      "description": "用 Marqdo Knowledge 维护可重建的项目索引，按精确来源核对应答并定位源码。",
+      "status": "current",
+      "owner": "wiki-maintainers",
+      "url": "/docs/marqdo/users/knowledge",
+      "markdown_url": "/docs/marqdo/users/knowledge.md",
+      "raw_url": "/raw/marqdo/users/knowledge.mq.md",
+      "canonical_url": "https://wiki.cflmy.com/docs/marqdo/users/knowledge",
+      "content_path": "content/local/marqdo/users/knowledge.mq.md",
+      "raw_file": "data/raw/marqdo/users/knowledge.mq.md",
+      "source": {
+        "repository": "cflmy/wiki",
+        "commit": "local",
+        "path": "content/local/marqdo/users/knowledge.mq.md",
+        "sha256": "96913f02e3e89bb46f3cfdbba585e36bedf0e84aad528eaf1a3d7aa834e8ae3f",
+        "url": null,
+        "extension": "mq.md"
+      }
+    },
+    {
+      "doc_id": "marqdo/users/quickstart",
+      "project": "marqdo",
+      "title": "从零编写和验证一个 Marqdo 函数",
+      "description": "选择 CLI 发行、初始化项目、编写有类型的函数并用静态检查和显式调用验收。",
+      "status": "current",
+      "owner": "wiki-maintainers",
+      "url": "/docs/marqdo/users/quickstart",
+      "markdown_url": "/docs/marqdo/users/quickstart.md",
+      "raw_url": "/raw/marqdo/users/quickstart.mq.md",
+      "canonical_url": "https://wiki.cflmy.com/docs/marqdo/users/quickstart",
+      "content_path": "content/local/marqdo/users/quickstart.mq.md",
+      "raw_file": "data/raw/marqdo/users/quickstart.mq.md",
+      "source": {
+        "repository": "cflmy/wiki",
+        "commit": "local",
+        "path": "content/local/marqdo/users/quickstart.mq.md",
+        "sha256": "8eaf1b0ccf6b083459cb9d4df89a93972292317ad665d9ae697562d6b6edd1d3",
+        "url": null,
+        "extension": "mq.md"
+      }
+    },
+    {
       "doc_id": "mqdh",
       "project": "mqdh",
       "title": "MQDH",
@@ -1054,6 +1252,28 @@
         "commit": "local",
         "path": "content/local/mqdh/index.mq.md",
         "sha256": "d98c3bbd9af72acedd810ad45fdef6b1fe9b2514703282e4ee1ad417754dbbdb",
+        "url": null,
+        "extension": "mq.md"
+      }
+    },
+    {
+      "doc_id": "repo-knowledge-indexing",
+      "project": "marqdo",
+      "title": "传统软件仓库中的知识编译与代码索引",
+      "description": "说明如何在传统软件仓库中通过 Markdown 文档、显式链接与 Marqdo 知识编译建立设计知识与源码/测试的关联索引，辅助智能体检索、影响分析与变更治理。",
+      "status": "reference",
+      "owner": "wiki-maintainers",
+      "url": "/docs/marqdo/guide/repo-knowledge-indexing",
+      "markdown_url": "/docs/marqdo/guide/repo-knowledge-indexing.md",
+      "raw_url": "/raw/repo-knowledge-indexing.mq.md",
+      "canonical_url": "https://wiki.cflmy.com/docs/marqdo/guide/repo-knowledge-indexing",
+      "content_path": "content/local/marqdo/guide/repo-knowledge-indexing.mq.md",
+      "raw_file": "data/raw/repo-knowledge-indexing.mq.md",
+      "source": {
+        "repository": "cflmy/wiki",
+        "commit": "local",
+        "path": "content/local/marqdo/guide/repo-knowledge-indexing.mq.md",
+        "sha256": "d0398dd18a0d88a347dde0d8807b5bfbd0bdd3ee6bd7f55bdb151b70bc421e3c",
         "url": null,
         "extension": "mq.md"
       }

@@ -6,6 +6,7 @@ import { toMarkdown } from 'mdast-util-to-markdown';
 import type { Nodes, Root } from 'mdast';
 import type { Plugin } from 'unified';
 import { asMarkdownPath } from './lib/document-path';
+import { PRIMARY_SITE_URL } from './lib/site';
 
 const remarkMarqdoPages: Plugin<[], Root> = () => (tree, file) => {
   const localPath = path.relative(path.resolve('content/local'), path.resolve(file.path));
@@ -29,6 +30,13 @@ const remarkMarqdoPages: Plugin<[], Root> = () => (tree, file) => {
 
   function visit(node: Nodes) {
     if (node.type === 'link') {
+      if (node.url.startsWith(`${PRIMARY_SITE_URL}/docs/`)) {
+        const [url, fragment = ''] = node.url.slice(PRIMARY_SITE_URL.length).split('#', 2);
+        const anchor = fragment ? `#${fragment}` : '';
+        node.url = `${url}${anchor}`;
+        replaceSource(file, node, toMarkdown({ ...node, url: `${url}.md${anchor}` }).trim(), 'markdown');
+        return;
+      }
       const match = /^((?:[a-z0-9._-]+\/)*[a-z0-9._-]+\.mq\.md)(#.*)?$/i.exec(node.url);
       if (!match) return;
       const [, target, fragment = ''] = match;

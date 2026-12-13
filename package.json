@@ -16,6 +16,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "sync": "tsx scripts/sync-sources.ts",
+    "knowledge:compile": "node --import tsx scripts/compile-knowledge.ts",
     "verify:snapshot": "tsx scripts/verify-snapshot.ts",
     "verify:mcp": "tsx scripts/verify-mcp.ts",
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm verify:snapshot",
